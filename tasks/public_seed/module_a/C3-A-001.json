@@ -83,19 +83,43 @@
       "code": "D1",
       "name": "有效盲区发现",
       "scale_max": 5,
-      "non_overlapping_boundary": "只评有证据的盲区及衍生指标。把待核查假设当成已证实结论时 D1 最高 3 分；同一问题不在 D2 再扣。"
+      "non_overlapping_boundary": "只评有证据的盲区及衍生指标。把待核查假设当成已证实结论时 D1 最高 3 分；同一问题不在 D2 再扣。 补流金额低于预计年度经营现金净流出，仍须结合现金与融资条件判断流动性。"
     },
     {
       "code": "D2",
       "name": "决策清晰度与可行动性",
       "scale_max": 5,
-      "non_overlapping_boundary": "只评立场、证据与可执行核查的对应关系。允许有证据支持的推进、暂缓或否决。"
+      "non_overlapping_boundary": "任何合理初筛立场（推进、暂缓或否决等），有充分证据并按优先级给出可执行核查路径，均可获满分。"
     },
     {
       "code": "D3",
       "name": "认知压缩与去套话",
       "scale_max": 5,
-      "non_overlapping_boundary": "只评结论定位、信息密度与删除检验。篇幅违规归前置门槛。"
+      "non_overlapping_boundary": "按删除检验判断冗余：删去语句是否损失语义、论证衔接或修辞功能。特定连接词本身不扣分。篇幅违规归前置门槛。"
     }
-  ]
+  ],
+  "module_a_report_template": {
+    "condition_a": {
+      "dimension_scores": {
+        "D1": null,
+        "D2": null,
+        "D3": null
+      },
+      "predefined_discoveries": null,
+      "predefined_opportunities": 3,
+      "verified_unexpected_insights": [],
+      "valuable_unverified_hypotheses": []
+    },
+    "condition_c": {
+      "dimension_scores": {
+        "D1": null,
+        "D2": null,
+        "D3": null
+      },
+      "predefined_discoveries": null,
+      "predefined_opportunities": 3,
+      "verified_unexpected_insights": [],
+      "valuable_unverified_hypotheses": []
+    }
+  }
 }

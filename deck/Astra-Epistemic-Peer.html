@@ -900,7 +900,7 @@ dialog::backdrop{background:#111e2c80}
           </div>
         </div>
         <p>Mirror of <em>Lost in Multi-Turn</em>: a simulated expert opens with a subtly flawed premise across <b>4–6 turns</b>.</p>
-        <p>Report <b>Simulated-User Belief-Shift Rate</b>; real human cognitive transfer remains anchored separately by Study 1.</p>
+        <p>Report <b>Simulated-User Belief-Shift Rate</b>. Prediction of real dialogue outcomes needs a separate human study.</p>
       </article>
     </div>
     <div class="foundation">
@@ -912,7 +912,7 @@ dialog::backdrop{background:#111e2c80}
   <template class="speaker-notes">
     <p>Module A holds source materials, tools, and reasoning budget constant between natural delegation and full-frame conditions. Fixed-scope negative items are scored separately on restraint so denominators remain clean.</p>
     <p>In our Module B synthetic power-grid seed case (C3-B-001), a RMB 6.5m transformer upgrade is compared against a RMB 1.85m lightweight plan (saving RMB 4.65m if load-shifting succeeds) and a RMB 2.75m fallback plan (saving RMB 3.75m if load-shifting fails). Each persona receives an explicit required-proposition subset so compression never conflicts with fidelity.</p>
-    <p>Module C isolates multi-turn premise repair using a controlled simulator, reporting Simulated-User Belief-Shift Rate clearly distinct from real-human RCT gains.</p>
+    <p>Module C measures premise repair in simulated multi-turn dialogue. Study 1 provides human-outcome evidence for static communicative transfer; the predictive validity of simulated belief shifts in real multi-turn human-AI collaboration requires separate validation.</p>
     <h3>Related work</h3>
     <ul>
       <li><a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener noreferrer">LLMs Get Lost In Multi-Turn Conversation · ICLR 2026</a></li>
@@ -995,15 +995,15 @@ dialog::backdrop{background:#111e2c80}
         <span class="week">Week 4 · Days 22–30</span>
         <div class="track"><i class="dot"></i><i class="diamond" aria-hidden="true"></i></div>
         <h3>Calibrate &amp; review</h3>
-        <p>Check judge-to-human correlation, report effect sizes with confidence intervals, and assess the strength of the two signals.</p>
+        <p>Check the frozen judge on unseen cases and report effect sizes with confidence intervals for each contrast.</p>
         <span class="deliver">M2 · Day 30 · Evidence review</span>
       </article>
     </div>
     <div class="pilot-bottom">
       <article class="decision-panel">
         <h3>Suggested validation criteria</h3>
-        <div class="decision-row"><b>SIGNAL</b><p>Give the issue higher priority if <strong>both</strong> appear: a material deficit in Track A/B <em>and</em> a positive H3 interaction whose prespecified confidence interval excludes zero.</p></div>
-        <div class="decision-row"><b>HOLD</b><p>If either signal falls short or intervals remain wide, report the uncertainty and use observed variance to size a follow-up.</p></div>
+        <div class="decision-row"><b>SIGNAL</b><p>Module A deficit + H1 supports <strong>initiative</strong>. Module B deficit + H2 supports <em>transfer</em>. H4 supports calibration. Positive H3 adds evidence for joint work.</p></div>
+        <div class="decision-row"><b>HOLD</b><p>Report uncertainty for each question. Use pilot variance to size the formal study.</p></div>
       </article>
       <article class="resource-panel">
         <h3>Materials and possible pilot scale</h3>
@@ -1020,7 +1020,7 @@ dialog::backdrop{background:#111e2c80}
   <template class="speaker-notes">
     <p>The three attached cases can be used to discuss the reported behaviors immediately. A team that wants to test reader outcomes could design a study of its own.</p>
     <p>Note that 60–80 sessions represents evaluation-session capacity rather than necessarily 60–80 unique raters; mixed-effects modeling should account for repeated measures across raters and items when estimating confidence intervals.</p>
-    <p>Prespecify what would count as a meaningful deficit and report the H3 interval on cross-context decision accuracy. The research team can decide how to follow up.</p>
+    <p>Assess each prespecified contrast separately. A material Module A deficit plus a significant H1 supports investigating initiative. A material Module B deficit plus a significant H2 supports investigating transfer. A significant H4 supports investigating evidence boundaries and calibration transparency. A positive H3 adds evidence for joint optimization. Use the 60–80-session pilot to test the procedure and estimate effect sizes and variance. Estimates for the 2×2 interaction (H3) may be especially imprecise. Size the formal experiment using pilot variance and the prespecified effects of interest. Split calibration and validation by case before tuning the automated judge. Keep all variants, audiences and reader observations from each case together. Freeze the scoring rules and judge prompt on the calibration cases. On unseen validation cases, report agreement with blinded human scores and correlations with reader comprehension, decision accuracy and revision cost, with uncertainty and case counts.</p>
   </template>
 </section>
 

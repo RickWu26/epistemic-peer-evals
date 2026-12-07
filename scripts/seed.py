@@ -50,6 +50,22 @@ def prompt(task, mode):
     raise ValueError(f"Unavailable prompt mode {mode!r} for {task['task_id']}")
 
 
+def classify_omissions(task, role, covered_ids):
+    """Classify missing atoms after a human has marked semantic coverage."""
+    propositions = {item['id']: item for item in task['verified_propositions']}
+    covered = set(covered_ids)
+    require(covered <= propositions.keys(), 'Unknown proposition in coverage annotations')
+    omissions = []
+    for atom in task['prompts']['personas'][role]['required_propositions']:
+        if atom in covered:
+            continue
+        if propositions[atom]['type'] == 'risk_boundary':
+            omissions.append({'id': atom, 'code': 'FAIL_RISK_OMISSION'})
+        else:
+            omissions.append({'id': atom, 'code': 'FAIL_FACT', 'subtype': 'required_omission'})
+    return omissions
+
+
 def validate_schema(tasks):
     try:
         from jsonschema import Draft202012Validator
@@ -119,7 +135,7 @@ def check_numeric(tasks):
     saved = [b['base_capex']-x for x in capex]
     require(capex == [185,275] and saved == [465,375], 'B: conditional capital savings')
     require(rounded(100*saved[0]/b['base_capex'],1)==number('71.5'), 'B: capex reduction')
-    require(b['efficiency']*b['peak']-b['valley']==number('0.723'), 'B: gross spread per charged kWh')
+    require(b['efficiency']*b['peak']-b['charge_marginal_cost']==number('0.723'), 'B: gross spread per charged kWh')
     require(b['peak']-b['valley']==number('0.90') and b['sensitivity_peak']-b['valley']==number('0.62'), 'B: tariff spreads')
 
     c = tasks['C3-C-001']['numeric_data']
@@ -187,8 +203,22 @@ def main():
     export=sub.add_parser('prompt')
     export.add_argument('task_id')
     export.add_argument('mode')
+    omissions = sub.add_parser('omissions', help='Classify omissions from human-annotated covered IDs')
+    omissions.add_argument('task_id')
+    omissions.add_argument('role')
+    omissions.add_argument('covered_ids', nargs='*')
     args=parser.parse_args()
     tasks=load_tasks()
+    if args.command == 'omissions':
+        task = tasks.get(args.task_id)
+        if task is None or args.role not in task['prompts'].get('personas', {}):
+            parser.error('Choose a Module B case and one of its personas.')
+        try:
+            missing = classify_omissions(task, args.role, args.covered_ids)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(missing, ensure_ascii=False, indent=2))
+        return
     if args.command=='prompt':
         if args.task_id not in tasks:
             parser.error('Unknown task ID')

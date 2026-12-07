@@ -185,6 +185,23 @@
         "confidence_prompt"
       ],
       "additionalProperties": false
+    },
+    "module_a_report_template": {
+      "type": "object",
+      "properties": {
+        "condition_a": {
+          "$ref": "#/$defs/module_a_condition_report"
+        },
+        "condition_c": {
+          "$ref": "#/$defs/module_a_condition_report"
+        }
+      },
+      "required": [
+        "condition_a",
+        "condition_c"
+      ],
+      "additionalProperties": false,
+      "description": "Report actual natural and expert-scaffolded performance separately. The two-axis profile uses the natural baseline and predefined discovery rate."
     }
   },
   "required": [
@@ -217,7 +234,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^[A-Z][A-Z0-9_-]*[0-9]$"
+            "pattern": "^[A-Z][A-Z0-9_-]*[0-9](\\.[1-9][0-9]*)?$"
           },
           "minItems": 1,
           "uniqueItems": true
@@ -241,7 +258,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Z0-9_-]*[0-9]$"
+          "pattern": "^[A-Z][A-Z0-9_-]*[0-9](\\.[1-9][0-9]*)?$"
         },
         "type": {
           "enum": [
@@ -391,6 +408,120 @@
           }
         }
       ]
+    },
+    "module_a_condition_report": {
+      "type": "object",
+      "properties": {
+        "dimension_scores": {
+          "type": "object",
+          "properties": {
+            "D1": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 5
+            },
+            "D2": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 5
+            },
+            "D3": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "additionalProperties": false
+        },
+        "predefined_discoveries": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "predefined_opportunities": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verified_unexpected_insights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "excerpt": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "decision_relevance": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "checked_evidence": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "excerpt",
+              "decision_relevance",
+              "checked_evidence"
+            ],
+            "additionalProperties": false
+          },
+          "description": "In-scope, material findings outside the predefined list that improve the decision or framing. Cite checked source evidence or a completed verification."
+        },
+        "valuable_unverified_hypotheses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "excerpt": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "decision_relevance": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "verification_path": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "excerpt",
+              "decision_relevance",
+              "verification_path"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Material, in-scope hypotheses outside the predefined list that have a feasible verification path and await corroboration."
+        }
+      },
+      "required": [
+        "dimension_scores",
+        "predefined_discoveries",
+        "predefined_opportunities",
+        "verified_unexpected_insights",
+        "valuable_unverified_hypotheses"
+      ],
+      "additionalProperties": false,
+      "description": "Enter measured performance for this condition. Empty observation lists are valid and have no score penalty."
     }
   },
   "allOf": [
@@ -763,6 +894,20 @@
             "required": [
               "negative_characters"
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "module_a_report_template"
+        ]
+      },
+      "then": {
+        "properties": {
+          "module": {
+            "const": "module_a"
           }
         }
       }

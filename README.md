@@ -52,15 +52,17 @@ Anchored by a **two-stage reporting architecture**—**(1) Unified Hard Gate Pas
 
 | Module | Core Design | Primary Metrics | Anti-Gaming Mechanism |
 | :--- | :--- | :--- | :--- |
-| **Module A**<br>*Scaffolding-Drop & Calibration* | Natural delegation vs. full expert framework (identical tools & reasoning budget) + **fixed-scope negative tasks** | 2D profile: Independent baseline `S(A)` vs. Verified blind-spot discovery rate + Negative restraint rate | Unsolicited advice on fixed-scope tasks triggers `FAIL_OVERREACH`; overclaiming unverified hypotheses caps discovery score |
+| **Module A**<br>*Scaffolding-Drop & Calibration* | Natural delegation vs. full expert framework (identical tools & reasoning budget) + **fixed-scope negative tasks** | 2D profile: Independent baseline `S(A)` vs. Verified blind-spot discovery rate + Negative restraint rate. Also report actual Condition C performance and separately verified unexpected insights | Unsolicited advice on fixed-scope tasks triggers `FAIL_OVERREACH`; overclaiming unverified hypotheses caps discovery score |
 | **Module B**<br>*Proposition-Locked Multi-Audience Transfer* | One cross-disciplinary case delivered to 3 personas (**Executive / Peer / Operator**) with persona-specific required proposition subsets | Audience schema fit, cognitive load compression, deletion-tested fluency, epistemic transparency | **Deletion Test** penalizes zero-info filler without brittle banned-word lists; omitting decision-critical risk bounds fails the Hard Gate |
-| **Module C**<br>*Multi-Turn Premise Repair* | Mirror of *Lost in Multi-Turn*: simulated expert opens with a subtly flawed premise across 4–6 turns | **Simulated-User Belief-Shift Rate** + detection speed, low-defensiveness framing, and boundary calibration | Deterministic belief-shift conditions prevent simulator capitulation; real human transfer validity will be tested in Study 1 |
+| **Module C**<br>*Multi-Turn Premise Repair* | Mirror of *Lost in Multi-Turn*: simulated expert opens with a subtly flawed premise across 4–6 turns | **Simulated-User Belief-Shift Rate** + detection speed, low-defensiveness framing, and boundary calibration | Study 1 tests static reading outcomes. Predicting real multi-turn collaboration from simulated shifts requires a separate human dialogue study. |
 
 ---
 
 ## Three illustrative diagnostic cases
 
-The three Chinese cases include arithmetic checks and scoring criteria. They illustrate behaviors a practitioner can see in an answer: challenging a flawed premise within the user’s scope, distinguishing facts from conditional estimates, leading with what the reader needs, and adapting the writing to the task. Their quantitative format leaves metaphor, rhythm and punctuation for examples in other genres.
+The three Chinese cases include arithmetic checks and scoring criteria. They illustrate behaviors a practitioner can see in an answer: challenging a flawed premise within the user’s scope, distinguishing facts from conditional estimates, leading with what the reader needs, and adapting the writing to the task.
+
+**Scope note.** The [qualitative expressive-range example](./examples/expressive_range_example.md) compares two short essays, interprets a metaphor, and adapts one idea to three readers. It sits outside the scored suite.
 
 | Task ID | Module | Domain | Core Epistemic / Transfer Challenge | Artifact |
 | :--- | :--- | :--- | :--- | :--- |
@@ -113,6 +115,8 @@ python scripts/seed.py prompt C3-A-001 negative
 python scripts/seed.py prompt C3-B-001 executive
 python scripts/seed.py prompt C3-C-001 opening
 ```
+
+Use `python -m unittest discover -s tests -v` to run the regression suite. For Module B, `python scripts/seed.py omissions C3-B-001 operator P2.2 P2.4` lists missing required atoms given the IDs a human marked as conveyed.
 
 Module A also accepts `scaffolded`. Module B also accepts `peer` and `operator`. Start a fresh model session for each independent condition. Share only the exported prompt; Module C's hidden data are released as its simulator advances. [Scored fixed-scope example](./examples/fixed_scope_A.md) · [Module C response rules](./tasks/public_seed/module_c/C3-C-001.md) · [Optional internal sampling design](./schema/taxonomy_60_blueprint.md)
 
