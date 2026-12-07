@@ -4,7 +4,7 @@
 
 [English research memo](./paper/OpenAI_Research_Memo_EN.md) · [中文立场论文](./paper/C3-Bench_Position_Paper_ZH.md) · [Three illustrative cases](./tasks/public_seed/) · [License](./LICENSE)
 
-> **Executive Deck Preview:** [Open the interactive 10-slide presentation](./deck/Astra-Epistemic-Peer.html) · [Download the 16:9 PDF](./deck/Astra-Epistemic-Peer.pdf). The HTML opens locally after download; the site entry point is [index.html](./index.html).
+> [View the interactive 10-slide presentation](https://rickwu26.github.io/epistemic-peer-evals/) · [Download the 16:9 PDF](./deck/Astra-Epistemic-Peer.pdf)
 >
 > I am sharing an external practitioner’s observations on GPT-6.2 Astra, three synthetic cases, and a diagnostic design for OpenAI’s consideration. The cases illustrate what better behavior would look like. The proposed studies have not been run.
 
