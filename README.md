@@ -74,32 +74,14 @@ The three Chinese cases include arithmetic checks and scoring criteria. They ill
 
 ## Companion materials
 
-```text
-epistemic-peer-evals/
-├── README.md
-├── LICENSE
-├── paper/
-│   ├── C3-Bench_Position_Paper_ZH.md     # Full Position Paper (Chinese)
-│   └── OpenAI_Research_Memo_EN.md        # Concise Research Memo (English)
-├── deck/
-│   ├── Astra-Epistemic-Peer.html           # 10-slide interactive executive deck
-│   └── Astra-Epistemic-Peer.pdf            # Print-ready 16:9 PDF export
-├── schema/
-│   ├── c3_task_schema.json                    # Unified JSON Schema (Draft 2020-12)
-│   └── taxonomy_60_blueprint.md               # Optional internal sampling design
-├── tasks/
-│   └── public_seed/
-│       ├── module_a/                          # C3-A-001, Markdown + JSON
-│       ├── module_b/                          # C3-B-001, Markdown + JSON
-│       └── module_c/                          # C3-C-001, Markdown + JSON
-├── examples/                                  # Matched PASS / FAIL_OVERREACH example
-├── scripts/                                   # Seed checks, prompt export and annotated simulator
-├── community/                                 # Forum text and two deck figures
-├── LICENSES/                                  # Full license texts
-└── protocol/
-    ├── study1_2x2plus2_rct.md                 # 2×2+2 Human RCT & proposition-lock SOP
-    └── scoring_two_stage_rubric.md            # Hard Gate & Deletion Test rubric manual
-```
+| Location | Key materials |
+| --- | --- |
+| `paper/` | [English research memo](./paper/OpenAI_Research_Memo_EN.md) and [Chinese position paper](./paper/C3-Bench_Position_Paper_ZH.md) |
+| `deck/` | [Interactive 10-slide presentation](https://rickwu26.github.io/epistemic-peer-evals/) and [PDF](./deck/Astra-Epistemic-Peer.pdf) |
+| `tasks/public_seed/` | [Three synthetic cases](./tasks/public_seed/) on investment diligence, energy engineering and SaaS pricing, each in Markdown and JSON |
+| `protocol/` | [Reader study protocol](./protocol/study1_2x2plus2_rct.md) and [two-stage scoring manual](./protocol/scoring_two_stage_rubric.md) |
+| `examples/` | [Fixed-scope scoring example](./examples/fixed_scope_A.md) and [qualitative expressive-range comparison](./examples/expressive_range_example.md) |
+| `scripts/`, `tests/` | [Seed validation and prompt export](./scripts/seed.py), [dialogue simulator](./scripts/simulator.py) and [regression tests](./tests/test_public_seed.py) |
 
 ---
 
