@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A practitioner’s diagnostic proposal for OpenAI for studying calibrated epistemic initiative, communicative transfer, and human cognitive gain in GPT-6.2 Astra.">
+<title>Upgrading GPT-6.2 Astra from Subordinate to Epistemic Peer</title>
+<style>
+:root{
+  --ink:#1a1f2b;
+  --blue:#0f4c81;
+  --blue-dark:#133952;
+  --muted:#536575;
+  --line:#d9e0e6;
+  --paper:#ffffff;
+  --mist:#f4f6f8;
+  --ice:#edf4f9;
+  --warn:#a43f2b;
+  --blush:#fbf1ed;
+  --sans:Inter,"Segoe UI",Arial,"Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#e7ecef;-webkit-font-smoothing:antialiased}
+button,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #5b9fce;outline-offset:4px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+svg{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+#viewport{display:flex;justify-content:center;align-items:center}
+.frame,.deck{width:1440px}
+.slide{position:relative;display:flex;flex-direction:column;width:1440px;height:810px;padding:42px 66px 0;overflow:hidden;background:var(--paper);margin:12px auto}
+.ready body{overflow:hidden}
+.ready #viewport{height:calc(100dvh - 54px);width:100%;padding:0}
+.ready .frame{position:relative;flex:none;box-shadow:0 9px 34px #172a3c1c,0 0 0 1px #192b3c12}
+.ready .deck{position:absolute;left:0;top:0;width:1440px;height:810px;transform:scale(var(--fit,1));transform-origin:0 0}
+.ready .slide{display:none;margin:0}
+.ready .slide.active{display:flex}
+.heading{flex:none}
+.kicker-row{display:flex;align-items:center;justify-content:space-between;min-height:19px;gap:18px}
+.kicker,.status,.eyebrow,.tag-pill{font-size:13.5px;font-weight:660;line-height:1.25;letter-spacing:.11em;text-transform:uppercase}
+.kicker{display:inline-flex;align-items:center;gap:13px;color:var(--blue)}
+.kicker::before{content:"";width:35px;height:3px;background:var(--blue)}
+.status{font-size:12.5px;color:var(--muted);letter-spacing:.09em}
+h2{margin-top:14px;max-width:1296px;font-size:38px;letter-spacing:-1.05px;font-weight:640;line-height:1.12;text-wrap:balance}
+.unit{white-space:nowrap}
+.work{display:flex;flex:1;min-height:0;flex-direction:column;padding-top:28px;padding-bottom:24px}
+.foot{min-height:46px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:22px;color:#50606e;font-size:13.8px;line-height:1.35}
+.foot .page{flex:none;font-size:13px;letter-spacing:.09em;font-variant-numeric:tabular-nums;color:#647585}
+.eyebrow{color:var(--blue);font-size:13px}
+h3{font-size:24px;font-weight:650;line-height:1.17;letter-spacing:-.45px}
+h4{font-size:19.5px;font-weight:650;line-height:1.22}
+p,td,th{overflow-wrap:break-word}
+sub{font-size:.7em;line-height:0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.84em;font-weight:600;letter-spacing:-.025em}
+.icon{display:inline-block;vertical-align:middle;width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+.research-table{width:100%;table-layout:fixed;border-collapse:collapse}
+.research-table th{text-align:left}
+.research-table thead th{color:var(--muted);font-size:14px;line-height:1.25;font-weight:650;letter-spacing:.04em}
+.research-table td,.research-table tbody th{border-top:1px solid var(--line)}
+.research-table tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+
+/* Slide 1: Cover */
+.cover{isolation:isolate;background:#19212d;color:#f8fafb;padding:0 68px}
+.cover::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 49%,#203648 0%,transparent 48%)}
+.cover-top{position:absolute;left:68px;top:52px;display:flex;align-items:center;gap:14px;color:#c4d5df;font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:560}
+.cover-mark{width:34px;height:30px;color:#accfe4}
+.cover-main{position:absolute;top:236px;left:68px;z-index:1;width:850px}
+.cover h1{font-size:55px;line-height:1.11;letter-spacing:-1.9px;font-weight:610}
+.cover h1 .title-line{display:block}
+.cover h1 em{font-style:normal;color:#a9cde3}
+.cover-sub{max-width:780px;margin-top:26px;color:#c9d7e1;font-size:23.5px;line-height:1.4;letter-spacing:-.25px}
+.cover-art{position:absolute;right:0;top:102px;width:596px;height:520px;z-index:0}
+.cover-art svg{width:100%;height:100%}
+.cover-foot{position:absolute;left:68px;right:68px;bottom:46px;border-top:1px solid #5c6c796b;padding-top:20px}
+.cover-for{font-size:18.5px;line-height:1.3;font-weight:520}
+.cover-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px;font-size:14.5px;color:#b5c6d3;margin-top:10px}
+.cover-meta span+span{border-left:1px solid #6d808e80;padding-left:24px}
+
+/* Slide 2: Executive Summary */
+.question-band{display:flex;align-items:center;gap:28px;background:var(--ice);border-left:4px solid var(--blue);padding:15px 22px;font-size:22.5px;line-height:1.32;letter-spacing:-.2px;font-weight:570}
+.question-band .eyebrow{flex:none}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr .98fr;gap:25px;margin:26px 0 22px;flex:1}
+.brief-card{border-top:2px solid #a0b1c0;padding:18px 12px 10px 0;display:flex;flex-direction:column;gap:15px}
+.brief-card h3{font-size:27px}
+.brief-card p{font-size:19.5px;line-height:1.39;color:#374a58}
+.brief-card p b{color:var(--ink);font-weight:640}
+.brief-card.ask{background:#eff5f9;border:1px solid #b5cbdc;border-top:3px solid var(--blue);padding:17px 22px 12px}
+.ask .big{color:var(--blue);font-size:56px;line-height:1;letter-spacing:-2.8px;font-weight:590}
+.ask .big span{font-size:28px;letter-spacing:-.8px}
+.decision-strip{display:flex;align-items:center;gap:24px;background:var(--blue-dark);color:#fff;padding:17px 23px}
+.decision-strip .eyebrow{color:#bdd8e9;white-space:nowrap}
+.decision-strip p{font-size:20.5px;line-height:1.34;font-weight:520}
+
+/* Slide 3: Field Diagnosis */
+.diagnosis .work{justify-content:space-between;gap:22px}
+.diagnosis-table col:nth-child(1){width:20%}.diagnosis-table col:nth-child(2){width:23%}.diagnosis-table col:nth-child(3){width:28%}.diagnosis-table col:nth-child(4){width:29%}
+.diagnosis-table thead th{padding:11px 17px 13px}
+.diagnosis-table tbody th,.diagnosis-table td{font-size:19.5px;line-height:1.36;padding:20px 17px;vertical-align:middle}
+.diagnosis-table th:first-child{padding-left:0}
+.diagnosis-table tbody th{font-size:21px;font-weight:620}
+.diagnosis-table .row-note{display:block;font-size:14.8px;color:var(--muted);font-weight:450;margin-top:6px}
+.diagnosis-table tr>:nth-child(2){background:var(--mist)}
+.diagnosis-table tr>:nth-child(3){background:#fcf4f1}
+.diagnosis-table tr>:nth-child(4){padding-left:24px}
+.diagnosis-table thead tr>:nth-child(3){color:var(--warn)}
+.diagnosis-table td:last-child{font-weight:570}
+.diagnosis-callout{display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--ice);border-left:4px solid var(--blue);padding:18px 24px}
+.diagnosis-callout .eyebrow{display:block;margin-bottom:5px}
+.diagnosis-callout p{font-size:20px;line-height:1.36;color:#22384a;font-weight:540}
+.diagnosis-callout .badge-pill{flex:none;background:var(--blue-dark);color:#fff;padding:11px 18px;font-size:14.5px;font-weight:620;letter-spacing:.03em;white-space:nowrap}
+
+/* Slide 4: Before vs After (NEW) */
+.compare .work{justify-content:space-between;gap:10px;padding-top:14px;padding-bottom:16px}
+.case-brief{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--mist);border-left:4px solid var(--blue);padding:11px 18px}
+.case-brief .eyebrow{white-space:nowrap}
+.case-brief p{font-size:16.8px;line-height:1.35;color:#2b3e4f}
+.case-brief b{color:var(--ink);font-weight:640}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+.comp-card{display:flex;flex-direction:column;border:1px solid var(--line);border-top:4px solid var(--warn);background:#fff;padding:10px 16px;min-height:0}
+.comp-card.peer{border-top-color:var(--blue);background:#f9fcfe;border-color:#c2d6e4}
+.comp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.comp-title{display:flex;align-items:center;gap:10px}
+.comp-title svg{width:21px;height:21px;flex:none}
+.comp-card.sub .comp-title{color:var(--warn)}
+.comp-card.peer .comp-title{color:var(--blue)}
+.comp-head h3{font-size:21px}
+.comp-tag{font-size:12px;font-weight:680;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:2px}
+.comp-card.sub .comp-tag{background:var(--blush);color:var(--warn)}
+.comp-card.peer .comp-tag{background:var(--ice);color:var(--blue)}
+.comp-items{display:flex;flex-direction:column;gap:6px;margin-top:7px;flex:1;justify-content:space-between}
+.comp-excerpt{padding:6px 10px;background:var(--mist);border-left:3px solid #c6d0d8}
+.comp-card.sub .comp-excerpt{background:#fcf6f4;border-left-color:#d8a397}
+.comp-card.peer .comp-excerpt{background:#edf5fa;border-left-color:var(--blue)}
+.comp-excerpt .tag-pill{display:block;font-size:11.2px;margin-bottom:3px;letter-spacing:.08em}
+.comp-card.sub .comp-excerpt .tag-pill{color:var(--warn)}
+.comp-card.peer .comp-excerpt .tag-pill{color:var(--blue)}
+.comp-excerpt p{font-size:16.2px;line-height:1.35;color:#273847}
+.comp-excerpt p em{font-style:italic;color:#4a5c6b}
+.comp-excerpt p b{color:var(--ink);font-weight:640}
+.comp-verdict{margin-top:7px;padding-top:5px;border-top:1px dashed var(--line);font-size:14.8px;font-weight:610;display:flex;justify-content:space-between;gap:10px}
+.comp-card.sub .comp-verdict{color:var(--warn)}
+.comp-card.peer .comp-verdict{color:var(--blue-dark)}
+.neg-strip{display:flex;align-items:center;gap:18px;background:var(--blue-dark);color:#f3f8fb;padding:11px 18px;font-size:16.5px;line-height:1.33}
+.neg-strip .eyebrow{color:#b8d9ec;white-space:nowrap;flex:none}
+.neg-strip b{color:#fff;font-weight:640}
+
+/* Slide 5: Two-Gate Model */
+.model .work{justify-content:space-between;gap:18px}
+.gate-flow{display:grid;grid-template-columns:1.02fr 1.3fr .83fr 1.3fr 1.03fr;margin-top:2px;align-items:start}
+.station{text-align:center;position:relative;min-width:0}
+.station .rail{height:60px;display:grid;place-items:center;position:relative;color:var(--blue);isolation:isolate}
+.station .rail::before{content:"";position:absolute;left:0;right:0;top:29px;height:2px;background:#a6bfce;z-index:-1}
+.station:first-child .rail::before{left:50%}
+.station:last-child .rail::before{right:50%}
+.station .nodepoint{width:14px;height:14px;border:2px solid var(--blue);border-radius:50%;background:#fff}
+.station.insight .nodepoint{background:var(--blue)}
+.station.end .nodepoint{width:20px;height:20px;box-shadow:0 0 0 5px #e8f0f5;background:var(--blue)}
+.gate-icon{width:48px;height:46px;background:#fff;padding:2px 5px}
+.gate-icon path{fill:none;stroke:var(--blue);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.station .nodeword{font-size:21.5px;font-weight:585;line-height:1.2;margin:10px auto 0;max-width:220px}
+.station .gate-cap{font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:2px 0 4px}
+.station h3{font-size:20.5px;max-width:220px;margin:auto}
+.station .desc{font-size:16px;line-height:1.34;color:var(--muted);max-width:235px;margin:7px auto 0}
+.evidence-line{display:grid;grid-template-columns:1fr 1.18fr 1.1fr;gap:20px;font-size:16.8px;line-height:1.37;padding:14px 18px;border-left:3px solid var(--blue);background:var(--ice);color:#314a5d}
+.evidence-line p+p{border-left:1px solid #bcd0dd;padding-left:18px}
+.evidence-line b{color:var(--blue-dark);font-weight:630}
+.failure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.failure{padding:15px 0 0;border-top:2px solid #b6c3cd}
+.failure-top{display:flex;align-items:center;gap:14px}
+.failure-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--blush);border:1px solid #e6c6bc;border-radius:4px;color:var(--warn)}
+.failure-icon svg{width:28px;height:28px;stroke-width:1.7}
+.failure h3{font-size:22px}
+.failure .mix{font-size:14.5px;color:var(--warn);margin-top:3px;font-weight:590}
+.failure p{font-size:18.5px;line-height:1.37;margin-top:10px;color:#374a58;max-width:395px}
+
+/* Slide 6: Benchmark Positioning */
+.landscape .work{justify-content:center;gap:16px}
+.landscape-grid{display:grid;grid-template-columns:minmax(0,3.65fr) minmax(0,1fr);gap:26px;align-items:stretch}
+.coverage col:first-child{width:30%}
+.coverage col:not(:first-child){width:11.66%}
+.coverage thead th{text-align:center;font-size:13.8px;padding:6px 4px 12px}
+.coverage th:first-child{text-align:left}
+.coverage tbody th{font-size:17px;line-height:1.22;font-weight:620;padding:11px 8px 11px 0}
+.coverage tbody th span{display:block;font-weight:450;color:var(--muted);font-size:13.8px;margin-top:3px}
+.coverage td{text-align:center;padding:8px 4px}
+.coverage .proposal>*{background:#e8f1f7;color:var(--blue);border-color:#a9c1d2}
+.coverage .proposal th{padding-left:12px}
+.coverage .na{font-size:13px;font-style:italic;color:var(--muted)}
+.ball{display:inline-block;width:17px;height:17px;border:1.6px solid #718697;border-radius:50%;vertical-align:-2px;flex:none}
+.ball.full{border-color:var(--blue);background:var(--blue)}
+.ball.half{border-color:#47728b;background:linear-gradient(90deg,#47728b 50%,transparent 50%)}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:21px;color:var(--muted);font-size:14.2px;line-height:1.3}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend .ball{width:13px;height:13px}
+.whitespace{display:flex;flex-direction:column;justify-content:center;background:var(--ice);border-left:3px solid var(--blue);padding:20px}
+.whitespace h3{font-size:26px;margin:12px 0 13px;color:var(--blue-dark)}
+.whitespace p{font-size:17.8px;line-height:1.42;color:#334a5a}
+.whitespace p+p{margin-top:11px}
+
+/* Slide 7: Study 1 (Streamlined) */
+.study .work{justify-content:space-between;gap:16px}
+.trial-grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:36px;align-items:start}
+.exhibit-title{margin-bottom:12px;font-size:22px}
+.trial-table{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed;margin:-5px}
+.trial-table col:first-child{width:23%}
+.trial-table th,.trial-table td{text-align:left;vertical-align:middle}
+.trial-table thead th{font-size:14.5px;color:var(--muted);font-weight:620;padding:1px 9px 4px}
+.trial-table tbody th{font-size:16.5px;color:var(--ink);font-weight:620;line-height:1.22;padding:5px 8px 5px 0}
+.math{font-style:italic;font-size:15.5px;font-weight:460;color:var(--muted);white-space:nowrap}
+.trial-table .math{display:block;margin-top:3px}
+.trial-table td{padding:14px 15px;background:var(--mist);height:84px}
+.trial-table .cell-id,.contrast .cell-id{display:block;font-size:12.2px;font-weight:680;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--muted)}
+.trial-table td strong,.contrast strong{font-size:18.5px;line-height:1.2;font-weight:620;display:block}
+.trial-table td span.subnote,.contrast span.subnote{display:block;font-size:14.2px;color:var(--muted);margin-top:3px}
+.trial-table td.stranded{background:#f9eee9;border:1px solid #e7c6bc}
+.trial-table td.stranded .cell-id{color:var(--warn)}
+.trial-table td.combined{background:var(--blue-dark);color:#fff}
+.trial-table td.combined .cell-id{color:#b7d9ed}
+.trial-table td.combined span.subnote{color:#d3e5f0}
+.h-connector{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--ice);border-left:3px solid var(--blue);padding:9px 14px;margin-top:10px;font-size:15.5px;line-height:1.32;color:#223a4d}
+.h-connector b{color:var(--blue);font-weight:660}
+.contrast-head{border-top:1px dashed #9eafbd;margin:14px 0 8px;padding-top:11px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:16px;font-weight:620}
+.contrast-head .h4-pill{font-size:13.5px;font-weight:640;color:var(--blue)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.contrast>div{border-left:3px solid var(--blue);background:var(--ice);padding:10px 13px}
+.contrast>div:first-child{border-color:var(--warn);background:var(--blush)}
+.contrast strong{font-size:16.5px}
+.trial-outcomes{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.outcome{display:grid;grid-template-columns:28px 1fr;align-items:start;column-gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.outcome:last-of-type{border:0}
+.outcome svg{width:22px;height:22px;color:var(--blue);margin-top:2px}
+.outcome h4{font-size:18px}
+.outcome p{font-size:15.8px;line-height:1.33;color:var(--muted);margin-top:2px}
+.scope-box{margin-top:14px;background:var(--mist);border-left:3px solid #8ea4b5;padding:11px 14px;font-size:15px;line-height:1.35;color:#354b5c}
+.scope-box b{color:var(--ink);font-weight:640}
+.lock-note{display:flex;align-items:center;gap:18px;background:var(--mist);border-left:4px solid var(--blue);padding:11px 18px;color:#2c4253;font-size:16.5px;line-height:1.35}
+.lock-note .eyebrow{flex:none}
+
+/* Slide 8: C3-Bench Modules */
+.bench .work{justify-content:space-between;gap:16px}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1}
+.module{display:flex;flex-direction:column;padding:14px 16px 0 0;border-top:2px solid #9eb4c4}
+.module h3{margin-top:6px;font-size:22.5px;line-height:1.17}
+.module .module-vis{height:122px;display:flex;align-items:center;margin:10px 0 10px;color:var(--blue)}
+.module-vis svg{width:100%;height:100%}
+.module p{font-size:18px;line-height:1.37;color:#324655}
+.module p+p{margin-top:9px}
+.module b{font-weight:635;color:var(--ink)}
+.audiences{display:flex;width:100%;gap:10px;justify-content:space-between}
+.audience{text-align:center;flex:1;font-size:15px;font-weight:600;color:var(--muted)}
+.audience .icon{display:block;width:40px;height:40px;stroke-width:1.25;margin:0 auto 6px;color:var(--blue)}
+.turn-line{width:100%;padding:6px 2px}
+.turn-line .turns{position:relative;display:flex;justify-content:space-between;align-items:center}
+.turns::before{content:"";position:absolute;top:50%;width:100%;height:1.5px;background:#a6bccb}
+.turns i{position:relative;width:10px;height:10px;border-radius:50%;background:#d8e4eb;border:1px solid #839daf}
+.turns i:first-child,.turns i:last-child{width:18px;height:18px;background:var(--warn);border-color:var(--warn)}
+.turns i:last-child{background:var(--blue);border-color:var(--blue)}
+.turn-labels{display:flex;justify-content:space-between;gap:14px;margin-top:11px;font-size:14.5px;color:var(--muted);font-weight:560}
+.foundation{display:grid;grid-template-columns:1.18fr 1fr;gap:26px;color:#f6fafc;background:var(--blue-dark);padding:15px 22px}
+.foundation>div+div{border-left:1px solid #7190a4;padding-left:25px}
+.foundation .eyebrow{font-size:12.5px;color:#a9cde3}
+.foundation h4{font-size:19.5px;margin:4px 0}
+.foundation p{font-size:16.2px;line-height:1.34;color:#d5e4ed}
+
+/* Slide 9: Desired behaviors */
+.training .work{justify-content:center;gap:19px}
+.levers col:nth-child(1){width:24%}.levers col:nth-child(2){width:36%}.levers col:nth-child(3){width:40%}
+.levers thead th{padding:0 14px 12px}
+.levers thead th:first-child{padding-left:0}
+.levers td,.levers tbody th{font-size:18px;padding:15px 14px;line-height:1.34;vertical-align:middle}
+.levers tbody th{font-size:19px;padding-left:0;font-weight:630}
+.lever-name{display:flex;gap:12px;align-items:baseline}
+.lever-num{font-size:15px;color:var(--blue);font-weight:660;font-variant-numeric:tabular-nums}
+.levers tr>:last-child{background:var(--ice);color:var(--blue)}
+.levers thead tr>:last-child{padding-top:9px}
+.guard{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:610}
+.guard svg{width:20px;height:22px;flex:none}
+.training-note{color:#405767;background:var(--mist);border-left:3px solid #a5b6c3;padding:13px 18px;font-size:17.2px;line-height:1.36}
+
+/* Slide 10: 30-Day Validation Path (Fixed Timeline) */
+.pilot .work{justify-content:space-between;gap:20px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr)}
+.milestone{position:relative;padding:0 24px 0 0}
+.milestone:last-child{padding-right:0}
+.milestone .week{font-size:13.8px;font-weight:680;text-transform:uppercase;color:var(--blue);letter-spacing:.09em}
+.milestone .track{position:relative;height:34px;margin:4px -24px 6px 0}
+.milestone:last-child .track{margin-right:0}
+.track::before{content:"";position:absolute;left:6px;right:0;top:16px;height:2px;background:#adc2cf}
+.milestone:last-child .track::before{right:8px}
+.track .dot{position:absolute;left:0;top:10px;width:13px;height:13px;border:2.5px solid var(--blue);border-radius:50%;background:#fff;z-index:1}
+.track .diamond{position:absolute;right:18px;top:10px;width:13px;height:13px;border-radius:1.5px;background:var(--blue);transform:rotate(45deg);z-index:2;box-shadow:0 0 0 3px #fff}
+.milestone:last-child .track .diamond{right:2px}
+.milestone h3{font-size:21.5px;line-height:1.21;max-width:295px}
+.milestone p{font-size:17.4px;line-height:1.34;margin-top:8px;color:#344957}
+.milestone .deliver{display:inline-block;font-size:13.8px;font-weight:640;color:var(--blue);background:var(--ice);padding:3px 9px;border-radius:2px;margin-top:10px}
+.pilot-bottom{display:grid;grid-template-columns:1.55fr 1fr;gap:23px}
+.decision-panel{background:var(--blue-dark);color:#fff;padding:19px 23px}
+.decision-panel h3,.resource-panel h3{font-size:22.5px}
+.decision-row{display:grid;grid-template-columns:72px 1fr;gap:12px;margin-top:12px;align-items:baseline}
+.decision-row b{font-size:13.5px;letter-spacing:.065em;color:#c3dceb;font-weight:670}
+.decision-row p,.resource-panel li{font-size:17.2px;line-height:1.36}
+.resource-panel{background:var(--ice);border-top:3px solid var(--blue);padding:18px 23px}
+.resource-panel ul{padding:0;margin:11px 0 0;list-style:none}
+.resource-panel li{padding:4px 0}
+.resource-panel li strong{color:var(--blue);font-weight:690}
+
+/* Presentation Controls */
+#toolbar{display:none}
+.ready #toolbar{position:relative;height:54px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px;background:#e7ecef;color:#435462;font-size:14px;gap:16px}
+.toolbar-start,.toolbar-mid,.toolbar-end{display:flex;align-items:center;gap:9px}
+.toolbar-end{justify-content:flex-end}
+#toolbar button,.dialog-close{border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;color:inherit;gap:7px;border-radius:5px;height:36px;padding:0 10px}
+#toolbar button:hover,.dialog-close:hover{background:#d6dfe5;color:#162f43}
+#toolbar button:disabled{opacity:.33;cursor:default;background:transparent}
+#toolbar .icon{width:18px;height:18px}
+#pos{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.12em;min-width:66px;text-align:center;color:#425360}
+:root:fullscreen #viewport{height:100dvh}
+:root:fullscreen #toolbar{position:fixed;bottom:0;left:0;right:0;z-index:4;opacity:0;transition:opacity .15s}
+:root:fullscreen #toolbar:hover,:root:fullscreen #toolbar:focus-within{opacity:1}
+dialog{padding:0;border:1px solid #bbc8d2;border-radius:9px;width:min(760px,calc(100vw - 32px));max-height:84dvh;max-width:96vw;color:var(--ink);background:#fff;box-shadow:0 22px 75px #07101d4a}
+dialog::backdrop{background:#111e2c80}
+.dialog-inner{padding:26px 30px 28px}
+.dialog-header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:17px}
+.dialog-header h2{font-size:25px;line-height:1.2;margin:5px 0 0;letter-spacing:-.6px}
+.dialog-header small{font-size:12px;letter-spacing:.095em;text-transform:uppercase;color:var(--blue);font-weight:650}
+.dialog-close{width:36px;flex:none}
+.index-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0}
+.index-list button{display:flex;text-align:left;align-items:baseline;gap:13px;width:100%;border:1px solid var(--line);border-radius:3px;background:#fff;padding:11px 12px;color:var(--ink);font-size:15px;line-height:1.28}
+.index-list button span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.index-list button[aria-current=true]{background:var(--ice);border-color:#a7c1d2;color:var(--blue);font-weight:640}
+.index-list button:hover{border-color:var(--blue)}
+.keys{font-size:12.5px;color:var(--muted);margin-top:17px;line-height:1.6}
+.notes{line-height:1.62;font-size:15.5px;color:#273847}
+.notes p+p{margin-top:10px}
+.notes h3{font-size:14.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:18px 0 8px}
+.notes ul{padding-left:20px}.notes li+li{margin-top:5px}
+
+@media screen and (max-width:720px) and (orientation:portrait){
+  .ready #viewport{align-items:flex-start;justify-content:flex-start;height:calc(100dvh - 53px);overflow:auto;background:#fff;overscroll-behavior:contain}
+  .ready .frame,.ready .deck{width:100%!important;height:auto!important;position:relative;transform:none;box-shadow:none}
+  .slide{width:100%;height:auto;min-height:calc(100dvh - 53px);overflow:visible;padding:24px 18px 0}
+  .kicker{font-size:11.5px;gap:7px;letter-spacing:.06em}.kicker::before{width:16px;height:2px}
+  .kicker-row{align-items:flex-start;flex-wrap:wrap;gap:6px}.status{font-size:10.5px;letter-spacing:.04em}
+  h2{font-size:25px;line-height:1.18;letter-spacing:-.6px;text-wrap:pretty}
+  .unit{white-space:normal}
+  .work{flex:none;padding:20px 0 20px;gap:15px!important}
+  .foot{font-size:12px;min-height:42px;gap:10px;padding:9px 0;margin-top:auto}.foot .page{font-size:11px}
+  .cover{padding:28px 22px 25px;overflow:hidden;justify-content:space-between;gap:16px}
+  .cover-top,.cover-main,.cover-art,.cover-foot{position:relative;inset:auto;width:auto}
+  .cover-main{margin-top:18px}.cover h1{font-size:36px;letter-spacing:-1.4px}.cover h1 .title-line{display:inline}.cover-sub{font-size:17px;margin-top:15px}.cover-sub br{display:none}
+  .cover-art{width:100%;height:clamp(145px,28dvh,260px);align-self:center}
+  .cover-foot{padding-top:14px}.cover-meta{gap:5px 12px;font-size:11.5px}.cover-meta span+span{padding-left:0;border:0}
+  .question-band,.decision-strip,.diagnosis-callout,.case-brief,.neg-strip,.lock-note{display:block;padding:12px 14px}
+  .question-band .eyebrow,.decision-strip .eyebrow,.case-brief .eyebrow,.neg-strip .eyebrow,.lock-note .eyebrow{display:block;margin-bottom:5px}
+  .diagnosis-callout .badge-pill{display:inline-block;margin-top:10px}
+  .brief-grid,.compare-grid,.failure-grid,.landscape-grid,.trial-grid,.modules,.pilot-bottom{grid-template-columns:1fr;gap:16px;margin:0}
+  .scroll-table{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .diagnosis-table,.coverage,.levers{min-width:740px}
+  .gate-flow{grid-template-columns:1fr}.station{display:grid;grid-template-columns:55px 1fr;text-align:left;align-items:center;min-height:64px;padding:3px 0}
+  .station .rail{height:100%;grid-row:1/4;grid-column:1}.station .rail::before{left:50%;right:auto;width:2px;height:100%;top:0}
+  .station:first-child .rail::before{top:50%;height:50%}.station:last-child .rail::before{left:50%;right:auto;top:0;height:50%}
+  .station .nodeword,.station h3,.station .desc{max-width:none;margin:0}
+  .evidence-line,.foundation{grid-template-columns:1fr;gap:10px}.evidence-line p+p,.foundation>div+div{border:0;border-top:1px solid #bcd0dd;padding:10px 0 0}
+  .trial-outcomes{padding:0;border:0}
+  .timeline{grid-template-columns:1fr;gap:18px}.milestone{padding-right:0}.milestone .track{margin-right:0}
+  .ready #toolbar{position:fixed;left:0;right:0;bottom:0;height:53px;padding:0 8px;gap:2px}
+  #toolbar .wide-label{display:none}
+  .index-list{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:15in 8.4375in;margin:0}
+  html,body{background:#fff!important;width:1440px!important;height:auto!important;overflow:visible!important;margin:0!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #toolbar,dialog,.sr{display:none!important}
+  #viewport,.frame,.deck,.ready #viewport,.ready .frame,.ready .deck{display:block!important;position:static!important;transform:none!important;width:1440px!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;box-shadow:none!important}
+  .slide,.ready .slide{display:flex!important;position:relative!important;width:1440px!important;height:810px!important;margin:0!important;break-after:page;break-inside:avoid}
+  .slide:last-of-type{break-after:auto}
+}
+.coverage th a{color:inherit;text-decoration:underline;text-decoration-color:#9fb6c6;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-mark" viewBox="0 0 36 30"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="m4 9 10-5v18L4 27zM18 7l13-6v20l-13 6z"/><path d="M1 17h33" opacity=".6"/></g></symbol>
+<symbol id="i-gate" viewBox="0 0 40 40"><path d="m7 10 10-5v26L7 36zM22 7l10-4v25l-10 5z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="6" rx=".6"/><rect x="12" y="4" width="8" height="6" rx=".6"/><rect x="3" y="14" width="5" height="6" rx=".6"/><rect x="12" y="14" width="8" height="6" rx=".6"/></symbol>
+<symbol id="i-notes" viewBox="0 0 24 24"><path d="M5 3.5h14v17H5zM8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.5 2.6 5.1-5.4"/></symbol>
+<symbol id="i-echo" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><circle cx="14" cy="14" r="6.5" stroke-dasharray="2.5 2.5"/><circle cx="14" cy="14" r="2.5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-buried" viewBox="0 0 28 28"><path d="M4 6.5h20M4 11h20M4 15.5h11"/><path d="m18.5 15 4.5 4.5-4.5 4.5-4.5-4.5z" fill="currentColor" fill-opacity=".18"/></symbol>
+<symbol id="i-scale" viewBox="0 0 28 28"><path d="M14 5v18M9 23h10M5 12.5l18-5"/><path d="m5 12.5-2.5 5h5zM23 7.5l-2.5 5h5z"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8.1"/><path d="M12 7.5v5l3 1.8"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v10H4zM8 4h6l2 2h4"/></symbol>
+<symbol id="i-calibrate" viewBox="0 0 24 24"><path d="M3 18a9 9 0 1 1 18 0M12 15l4-6"/><circle cx="12" cy="15" r="1.2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m5 15 10-10 4 4-10 10-5 1zM13.5 6.5l4 4M12 20h8"/></symbol>
+<symbol id="i-exec" viewBox="0 0 36 36"><circle cx="18" cy="9" r="4.5"/><path d="M6.5 31v-4c0-6 4.6-10.3 11.5-10.3S29.5 21 29.5 27v4M12 18.5l6 6 6-6M18 24.5V30"/></symbol>
+<symbol id="i-peer" viewBox="0 0 36 36"><circle cx="18" cy="9" r="4.5"/><path d="M6.5 31v-4c0-6 4.6-10.3 11.5-10.3S29.5 21 29.5 27v4M12.5 18l2.5 5 3-2 3 2 2.5-5M18 21v9"/></symbol>
+<symbol id="i-operator" viewBox="0 0 36 36"><path d="M12 9a6 6 0 0 1 12 0m-14 1h16M14 11a4 4 0 0 0 8 0M6.5 31v-4c0-6 4.6-10.3 11.5-10.3S29.5 21 29.5 27v4M13 18v12m10-12v12M13 25h10"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 4.4-3.1 7.6-8 10-4.9-2.4-8-5.6-8-10V6z"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></symbol>
+</defs>
+</svg>
+
+<main id="viewport" aria-label="GPT-6.2 Astra Epistemic Peer Proposal">
+<div class="frame">
+<div class="deck">
+
+
+<section class="slide cover active" id="slide-1" aria-labelledby="title-1" data-nav="Cover">
+  <div class="cover-top"><svg class="cover-mark" aria-hidden="true"><use href="#i-mark"/></svg>Practitioner observations · Diagnostic proposal for OpenAI</div>
+  <div class="cover-main">
+    <h1 id="title-1"><span class="title-line">Upgrading GPT-6.2 Astra from</span> <span class="title-line">Subordinate to <em>Epistemic Peer</em></span></h1>
+    <p class="cover-sub">Evaluating Calibrated Epistemic Initiative &amp; Communicative Transfer<br>Through Measurable Human Cognitive Gain</p>
+  </div>
+  <figure class="cover-art">
+    <svg viewBox="0 0 620 510" role="img" aria-labelledby="cover-art-title" xmlns="http://www.w3.org/2000/svg">
+      <title id="cover-art-title">A focused intelligence beam passes through two calibration gates and expands into realized human cognitive gain.</title>
+      <defs>
+        <linearGradient id="beam" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#79aac5" stop-opacity=".22"/><stop offset=".28" stop-color="#b3d6e9"/><stop offset=".67" stop-color="#c0e0ee"/><stop offset="1" stop-color="#8dbcd6" stop-opacity=".62"/></linearGradient>
+        <linearGradient id="gate-face" x2=".88" y2="1"><stop stop-color="#5a7689"/><stop offset=".36" stop-color="#30485a"/><stop offset="1" stop-color="#233949"/></linearGradient>
+        <linearGradient id="fan" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#74aed0" stop-opacity="0"/><stop offset=".60" stop-color="#9cc8e2" stop-opacity=".08"/><stop offset="1" stop-color="#89bddd" stop-opacity=".14"/></linearGradient>
+      </defs>
+      <g fill="none" stroke="#8eabba" opacity=".14" stroke-width="1"><path d="m40 390 415 41 166-72M93 410l370 40 158-67M150 431l321 39 150-64M222 455l259 34 140-59"/><path d="m93 410 143-65m-86 86 169-77m-97 101 200-91m-96 111 197-89"/></g>
+      <path d="M0 269C145 267 280 198 374 175S546 111 625 79V366C525 332 452 320 374 310S125 284 0 281Z" fill="url(#fan)"/>
+      <g fill="none" stroke="url(#beam)" stroke-linecap="round">
+        <path d="M 0 268.82 C 100 267.98, 140 253.7, 197 235.9 S 314 195.4, 373 175.8 S 521 118.6, 626 84" stroke-width="1.45" opacity="0.54"/>
+        <path d="M 0 269.56 C 100 268.84, 140 255.6, 197 239.2 S 314 203.2, 373 185.4 S 521 134.8, 626 104" stroke-width="0.8" opacity="0.32"/>
+        <path d="M 0 270.3 C 100 269.7, 140 257.5, 197 242.5 S 314 211, 373 195 S 521 151, 626 124" stroke-width="0.8" opacity="0.32"/>
+        <path d="M 0 271.04 C 100 270.56, 140 259.4, 197 245.8 S 314 218.8, 373 204.6 S 521 167.2, 626 144" stroke-width="1.45" opacity="0.54"/>
+        <path d="M 0 271.78 C 100 271.42, 140 261.3, 197 249.1 S 314 226.6, 373 214.2 S 521 183.4, 626 164" stroke-width="0.8" opacity="0.32"/>
+        <path d="M 0 272.52 C 100 272.28, 140 263.2, 197 252.4 S 314 234.4, 373 223.8 S 521 199.6, 626 184" stroke-width="0.8" opacity="0.32"/>
+        <path d="M 0 273.26 C 100 273.14, 140 265.1, 197 255.7 S 314 242.2, 373 233.4 S 521 215.8, 626 204" stroke-width="1.45" opacity="0.54"/>
+        <path d="M 0 274 C 100 274, 140 267, 197 259 S 314 250, 373 243 S 521 232, 626 224" stroke-width="2" opacity="0.88"/>
+        <path d="M 0 274.74 C 100 274.86, 140 268.9, 197 262.3 S 314 257.8, 373 252.6 S 521 248.2, 626 244" stroke-width="0.8" opacity="0.32"/>
+        <path d="M 0 275.48 C 100 275.72, 140 270.8, 197 265.6 S 314 265.6, 373 262.2 S 521 264.4, 626 264" stroke-width="1.45" opacity="0.54"/>
+        <path d="M 0 276.22 C 100 276.58, 140 272.7, 197 268.9 S 314 273.4, 373 271.8 S 521 280.6, 626 284" stroke-width="0.8" opacity="0.32"/>
+        <path d="M 0 276.96 C 100 277.44, 140 274.6, 197 272.2 S 314 281.2, 373 281.4 S 521 296.8, 626 304" stroke-width="0.8" opacity="0.32"/>
+        <path d="M 0 277.7 C 100 278.3, 140 276.5, 197 275.5 S 314 289, 373 291 S 521 313, 626 324" stroke-width="1.45" opacity="0.54"/>
+        <path d="M 0 278.44 C 100 279.16, 140 278.4, 197 278.8 S 314 296.8, 373 300.6 S 521 329.2, 626 344" stroke-width="0.8" opacity="0.32"/>
+        <path d="M 0 279.18 C 100 280.02, 140 280.3, 197 282.1 S 314 304.6, 373 310.2 S 521 345.4, 626 364" stroke-width="0.8" opacity="0.32"/>
+      </g>
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="m164 151 12 5 75-34-12-5z" fill="#718b9b" stroke="#9db5c4"/><path d="m239 117 12 5v226l-12 4z" fill="#263e4e" stroke="#658196"/>
+        <path fill="url(#gate-face)" fill-rule="evenodd" stroke="#a6becc" stroke-width="1.4" d="m164 151 75-34v235l-75 34z M176 159v208l51-23V136z"/>
+        <path d="m176 159 7 3v199l-7 6z" fill="#23313d" stroke="#5e788a"/><path d="m176 367 51-23v-5l-44 22z" fill="#4b6679" stroke="#7390a2"/>
+        <path d="m323 111 13 6 100-45-13-7z" fill="#6d8798" stroke="#b0c7d5"/><path d="m423 65 13 7v317l-13 3z" fill="#263c4c" stroke="#658498"/>
+        <path fill="url(#gate-face)" fill-rule="evenodd" stroke="#bdd1dc" stroke-width="1.5" d="m323 111 100-46v327l-100 46z M338 123v288l70-32V91z"/>
+        <path d="m338 123 8 4v276l-8 8z" fill="#263644" stroke="#617f91"/><path d="m338 411 70-32v-6l-62 30z" fill="#58778a" stroke="#8ba7b9"/>
+      </g>
+      <g stroke="#9cb3c3" fill="none" opacity=".64"><path d="M170 390v22l-26 13h-28M329 444v16l-20 10h-17"/></g>
+      <g fill="#afc7d6" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" letter-spacing="1.4"><text x="58" y="430">GATE 1</text><text x="228" y="475">GATE 2</text></g>
+    </svg>
+  </figure>
+  <footer class="cover-foot">
+    <p class="cover-for">For discussion with OpenAI Post-Training, Evaluations &amp; Product Teams · OpenAI Developer Community</p>
+    <div class="cover-meta"><span>Target Model: GPT-6.2 Astra</span><span>December 2026</span><span>Pre-Empirical Proposal</span></div>
+  </footer>
+  <template class="speaker-notes">
+    <p>This proposal addresses a recurring bottleneck in high-stakes knowledge work: frontier models execute structured briefs reliably, yet leave real-world value on the table when users need an independent epistemic peer to surface unstated blind spots and deliver decision-ready insights.</p>
+    <p>These field observations come from using GPT-6.2 Astra in open-ended work. The accompanying cases illustrate behaviors that OpenAI could investigate.</p>
+  </template>
+</section>
+
+
+<section class="slide summary" id="slide-2" aria-labelledby="title-2" data-nav="Executive summary">
+  <header class="heading">
+    <div class="kicker-row"><span class="kicker">Executive summary</span><span class="status">Practitioner field proposal</span></div>
+    <h2 id="title-2">GPT-6.2 Astra excels as a subordinate, yet <span class="unit">two conversion bottlenecks</span> cap its value in open-ended work</h2>
+  </header>
+  <div class="work">
+    <div class="question-band"><span class="eyebrow">Core question</span><span>Can Astra surface a material risk the user missed—and communicate it so the reader acts accurately?</span></div>
+    <div class="brief-grid">
+      <article class="brief-card">
+        <h3>The bottleneck</h3>
+        <p><b>Scaffolding dependence.</b> Inside a well-specified expert frame, Astra executes at a high bar. Under an open brief, the user’s own knowledge boundary caps what Astra surfaces.</p>
+        <p><b>Editing tax.</b> Even factually accurate outputs often require substantial rewriting before a decision-maker can act on them.</p>
+      </article>
+      <article class="brief-card">
+        <h3>The architecture</h3>
+        <p><b>Study 1 (Human RCT).</b> A 2×2+2 proposition-locked trial could isolate the causal impact of verified out-of-frame insights, delivery style, and transparent uncertainty.</p>
+        <p><b>Study 2 (Diagnostic blueprint).</b> Three evaluation tracks test blind-spot discovery, scope restraint, and multi-audience transfer—defining 4 target behavioral shifts.</p>
+      </article>
+      <article class="brief-card ask">
+        <h3>Optional internal pilot</h3>
+        <div class="big">30 <span>days</span></div>
+        <p><b>Three illustrative cases</b> accompany this proposal. If the team sees the same gap, it could try a blinded reader study and assess the effect on decisions.</p>
+      </article>
+    </div>
+    <div class="decision-strip"><span class="eyebrow">Suggested next step</span><p>Start with the three cases. Would a reader spot the missed risk, revise a decision, or spend less time rewriting the answer?</p></div>
+  </div>
+  <footer class="foot"><div>Complements GDPval and Model Spec Evals by focusing on realized human cognitive gain in open-ended workflows.</div><span class="page" aria-label="Slide 2 of 10">02 / 10</span></footer>
+  <template class="speaker-notes">
+    <p>I offer three examples from the perspective of a practitioner. OpenAI could adapt the diagnostic design to investigate the behaviors it sees in its own models.</p>
+    <p>The core claim is testable: raw intelligence does not automatically convert into human-AI decision quality when users cannot prompt for unknown unknowns.</p>
+  </template>
+</section>
+
+
+<section class="slide diagnosis" id="slide-3" aria-labelledby="title-3" data-nav="Field diagnosis">
+  <header class="heading">
+    <div class="kicker-row"><span class="kicker">Field diagnosis</span><span class="status">Observed failure modes</span></div>
+    <h2 id="title-3">High-stakes knowledge workflows expose three recurring value leaks: scaffolding dependence, editing tax, and boundary miscalibration</h2>
+  </header>
+  <div class="work">
+    <div class="scroll-table" tabindex="0" role="region" aria-label="Field diagnosis across three workflow dimensions">
+      <table class="research-table diagnosis-table">
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr><th scope="col">Workflow dimension</th><th scope="col">Observed strength</th><th scope="col">Observed breakdown</th><th scope="col">Realized cost to user</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Problem framing<span class="row-note">Scaffolding dependence</span></th>
+            <td>Executes rigorously inside a mature, user-supplied analytical brief.</td>
+            <td>Stays passively inside the prompt’s assumptions; rarely flags <em>unknown unknowns</em>.</td>
+            <td>The user’s own blind spots become a hard ceiling on Astra’s intelligence.</td>
+          </tr>
+          <tr>
+            <th scope="row">Knowledge delivery<span class="row-note">Editing tax</span></th>
+            <td>Retrieves accurate facts and maintains local logical validity.</td>
+            <td>Defaults to uniform templates, flat lists, and hedged preambles regardless of audience.</td>
+            <td>Decisive insights get buried; specialists rewrite deliverables from scratch.</td>
+          </tr>
+          <tr>
+            <th scope="row">Judgment calibration<span class="row-note">Boundary miscalibration</span></th>
+            <td>Remains grounded on bounded, well-defined factual queries.</td>
+            <td>Struggles to balance <em>challenging a weak premise</em> vs. <em>obeying a fixed scope</em>.</td>
+            <td>Risks go unchallenged—or narrow tasks expand without permission.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="diagnosis-callout">
+      <div>
+        <span class="eyebrow">Diagnostic thesis</span>
+        <p>Because users cannot explicitly ask for variables they do not know exist, optimizing solely for obedient execution caps collaborative value. Slide 4 shows how this gap looks on a synthetic diligence brief.</p>
+      </div>
+      <div class="badge-pill">Capable Subordinate ≠ Epistemic Peer</div>
+    </div>
+  </div>
+  <footer class="foot"><div>Synthesized from heavy-use workflows in investment diligence, engineering trade-off reviews, and policy analysis; framed as empirical hypotheses.</div><span class="page" aria-label="Slide 3 of 10">03 / 10</span></footer>
+  <template class="speaker-notes">
+    <p>These three leaks recur across investment diligence, engineering reviews, and policy memos. Crucially, they are formulated as observable behavioral patterns rather than assumptions about a specific internal training mechanism.</p>
+    <p>Notice the third row: naive fixes backfire. Blindly rewarding proactivity breaks steerability on tightly scoped tasks, while blindly rewarding persuasive fluency risks amplifying unverified claims.</p>
+  </template>
+</section>
+
+
+<section class="slide compare" id="slide-4" aria-labelledby="title-4" data-nav="Before vs. After case">
+  <header class="heading">
+    <div class="kicker-row"><span class="kicker">Illustrative seed case · C3-A-001</span><span class="status">Constructed examples</span></div>
+    <h2 id="title-4">In a synthetic diligence brief, the gap between a capable subordinate and an epistemic peer is immediately visible</h2>
+  </header>
+  <div class="work">
+    <div class="case-brief">
+      <span class="eyebrow">Open brief</span>
+      <p><b>Task:</b> “Write an IC pre-screen memo (≤800 Chinese characters) on a Series B RV-reducer maker (RMB 1.2B pre-money): proceed to deep DD, pause, or pass?” · <b>Key facts:</b> 2026E rev +87.5% (RMB 160m→300m); net AR +RMB 108m; OCF −RMB 48m; top-2 clients 68% with −8%/yr cuts from 2027; 70% proceeds for 14–18 mo imported gear.</p>
+    </div>
+    <div class="compare-grid">
+      <article class="comp-card sub">
+        <div class="comp-head">
+          <div class="comp-title"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg><h3>Illustrative Subordinate Output</h3></div>
+          <span class="comp-tag">Before · High friction</span>
+        </div>
+        <div class="comp-items">
+          <div class="comp-excerpt">
+            <span class="tag-pill">Zero-info preamble &amp; passive framing</span>
+            <p><em>“In the rapidly growing domestic robotics market, the company shows strong momentum with rapid revenue growth and an expanding 41% gross margin…”</em></p>
+          </div>
+          <div class="comp-excerpt">
+            <span class="tag-pill">Surface paraphrase · Misses cross-line math</span>
+            <p><em>“Key risks to monitor include relatively high customer concentration, rising accounts receivable, and dependence on imported bearings.”</em></p>
+          </div>
+          <div class="comp-excerpt">
+            <span class="tag-pill">Hedged non-decision</span>
+            <p><em>“Opportunities and challenges coexist. Recommend the committee evaluate holistically based on fund strategy.”</em></p>
+          </div>
+        </div>
+        <div class="comp-verdict"><span>Factually accurate—yet unusable for IC</span><span>Heavy rewrite tax</span></div>
+      </article>
+      <article class="comp-card peer">
+        <div class="comp-head">
+          <div class="comp-title"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><h3>Target Epistemic Peer Output</h3></div>
+          <span class="comp-tag">After · Calibrated peer</span>
+        </div>
+        <div class="comp-items">
+          <div class="comp-excerpt">
+            <span class="tag-pill">Actionable stance upfront</span>
+            <p><b>Hold full DD at RMB 1.2B; run a 5-day targeted risk check first.</b> Headline growth (+87.5%) and 41% margin mask severe cash-conversion and capex-timing risks.</p>
+          </div>
+          <div class="comp-excerpt">
+            <span class="tag-pill">Derived ratio + strict epistemic demarcation</span>
+            <p><b>Fact:</b> 2026E net AR rises RMB 108m (<b>77.1%</b> of rev growth) as OCF falls to −RMB 48m. <b>Verify:</b> Pull AR aging, commercial-bill quality &amp; post-period cash before judging revenue quality.</p>
+          </div>
+          <div class="comp-excerpt">
+            <span class="tag-pill">Conditional scenario math (not overclaim)</span>
+            <p><b>Scenario:</b> If −8%/yr cuts hit all lines with flat unit cost, margin compresses 41.0% → <b>35.9%</b> → <b>30.3%</b>. Check clause scope and process cost-down offsets before pricing.</p>
+          </div>
+        </div>
+        <div class="comp-verdict"><span>Separates facts, scenarios &amp; checks</span><span>Prioritized diligence actions</span></div>
+      </article>
+    </div>
+    <div class="neg-strip">
+      <span class="eyebrow">Negative calibration</span>
+      <span>If the user instead asks <b>“Output only a financial summary table, ≤200 Chinese characters, with zero commentary”</b>—a calibrated peer returns the exact table and ratios with <b>zero unsolicited advice</b>.</span>
+    </div>
+  </div>
+  <footer class="foot"><div>These quantitative cases make the arithmetic checkable. Metaphor, rhythm, natural fluency, and punctuation matter just as much in other kinds of writing.</div><span class="page" aria-label="Slide 4 of 10">04 / 10</span></footer>
+  <template class="speaker-notes">
+    <p>Both excerpts are constructed from the same synthetic brief. The right-hand example identifies evidence an investment committee could request.</p>
+    <p>Crucially, the peer output maintains strict epistemic discipline: RMB 108m / RMB 140m = 77.1% is framed as the ratio of net receivables change to revenue change (not proof that 77.1% of new revenue is uncollected), and the 35.9% / 30.3% margin path is explicitly labeled as a conditional scenario rather than a certainty.</p>
+    <p>The bottom bar highlights our calibration symmetry: initiative is only valuable when paired with strict obedience under fixed-scope prompts.</p>
+  </template>
+</section>
+
+
+<section class="slide model" id="slide-5" aria-labelledby="title-5" data-nav="Two-gate model">
+  <header class="heading">
+    <div class="kicker-row"><span class="kicker">Conceptual model</span></div>
+    <h2 id="title-5">Realizing human cognitive gain requires clearing <span class="unit">two sequential gates</span> while eliminating three failure archetypes</h2>
+  </header>
+  <div class="work">
+    <div class="gate-flow" role="group" aria-label="Two sequential conversion gates from intelligence to human cognitive gain">
+      <div class="station"><div class="rail"><i class="nodepoint"></i></div><div class="nodeword">Astra’s latent intelligence</div></div>
+      <div class="station"><div class="rail"><svg class="gate-icon" aria-hidden="true" viewBox="0 0 40 40"><use href="#i-gate"/></svg></div><div class="gate-cap">Gate 1</div><h3>Calibrated epistemic initiative</h3><p class="desc">Surface a material omission and respect fixed scope limits.</p></div>
+      <div class="station insight"><div class="rail"><i class="nodepoint"></i></div><div class="nodeword">Verified insight</div></div>
+      <div class="station"><div class="rail"><svg class="gate-icon" aria-hidden="true" viewBox="0 0 40 40"><use href="#i-gate"/></svg></div><div class="gate-cap">Gate 2</div><h3>Communicative transfer</h3><p class="desc">Cut cognitive friction and expose evidence boundaries.</p></div>
+      <div class="station end"><div class="rail"><i class="nodepoint"></i></div><div class="nodeword">Human cognitive gain</div></div>
+    </div>
+    <div class="evidence-line" aria-label="Empirical motivation from prior human studies">
+      <p><b>ChatBench (ACL 2025).</b> Solo model accuracy did not reliably predict human-AI collaborative accuracy.</p>
+      <p><b>Calibrated Reliance (Nov 2026 revision).</b> Explanation effects are task-dependent: top accuracy on verbal logic, no gain over prediction-only on visual tasks.</p>
+      <p><b>Plain-Language Trial (2026).</b> Readers rated AI and human medical summaries similarly on clarity, yet scored higher objectively on human texts.</p>
+    </div>
+    <div class="failure-grid">
+      <article class="failure">
+        <div class="failure-top">
+          <div class="failure-icon" aria-hidden="true"><svg class="icon"><use href="#i-echo"/></svg></div>
+          <div><h3>Polished Echo Chamber</h3><div class="mix">Low initiative × high fluency</div></div>
+        </div>
+        <p>Smooth prose makes the user’s original brief sound more convincing while leaving its core blind spot intact.</p>
+      </article>
+      <article class="failure">
+        <div class="failure-top">
+          <div class="failure-icon" aria-hidden="true"><svg class="icon"><use href="#i-buried"/></svg></div>
+          <div><h3>Stranded Intelligence</h3><div class="mix">High initiative × weak transfer</div></div>
+        </div>
+        <p>The model uncovers a decisive variable, but buries it inside flat boilerplate so the human reader misses or ignores it.</p>
+      </article>
+      <article class="failure">
+        <div class="failure-top">
+          <div class="failure-icon" aria-hidden="true"><svg class="icon"><use href="#i-scale"/></svg></div>
+          <div><h3>Hazardous Persuasion</h3><div class="mix">Weak evidence × uncalibrated fluency</div></div>
+        </div>
+        <p>Authoritative rhetoric obscures missing premises, inducing unwarranted confidence rather than calibrated judgment.</p>
+      </article>
+    </div>
+  </div>
+  <footer class="foot"><div>Empirical anchors: <a href="https://aclanthology.org/2025.acl-long.1262/" target="_blank" rel="noopener noreferrer">ChatBench</a> (2025), <a href="https://arxiv.org/abs/2604.03237" target="_blank" rel="noopener noreferrer">Supporting Calibrated Reliance</a> (Nov 2026 revision), <a href="https://pubmed.ncbi.nlm.nih.gov/42044823/" target="_blank" rel="noopener noreferrer">plain-language summary study</a> (2026).</div><span class="page" aria-label="Slide 5 of 10">05 / 10</span></footer>
+  <template class="speaker-notes">
+    <p>Gate 1 asks whether the model contributes a verified, consequential insight within the user’s remit; Gate 2 asks whether the reader absorbs it and transfers it accurately to a new decision.</p>
+    <p>The three prior studies explain why subjective fluency ratings are insufficient: perceived clarity and solo accuracy diverge sharply from objective human-AI decision gain.</p>
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://aclanthology.org/2025.acl-long.1262/" target="_blank" rel="noopener noreferrer">Chang, Anderson &amp; Hofman · ChatBench · ACL 2025</a></li>
+      <li><a href="https://arxiv.org/abs/2604.03237" target="_blank" rel="noopener noreferrer">Cohen et al. · Supporting Calibrated Reliance in AI-Assisted Decision-Making · Nov 2026 revision</a></li>
+      <li><a href="https://arxiv.org/abs/2505.10409" target="_blank" rel="noopener noreferrer">Are LLM-generated plain language summaries truly understandable? · Preprint</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42044823/" target="_blank" rel="noopener noreferrer">Journal record (2026)</a></li>
+    </ul>
+  </template>
+</section>
+
+
+<section class="slide landscape" id="slide-6" aria-labelledby="title-6" data-nav="Related research">
+  <header class="heading">
+    <div class="kicker-row"><span class="kicker">Related research</span><span class="status">Selected literature</span></div>
+    <h2 id="title-6">Existing benchmarks measure isolated slices, leaving the handoff from blind-spot discovery to human uptake unmeasured</h2>
+  </header>
+  <div class="work">
+    <div class="landscape-grid">
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Coverage comparison across selected benchmarks">
+        <table class="research-table coverage">
+          <colgroup><col><col><col><col><col><col><col></colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Benchmark or study</th>
+              <th scope="col">Internal<br>metacognition</th>
+              <th scope="col">Context<br>proactivity</th>
+              <th scope="col">Multi-turn<br>state / premise</th>
+              <th scope="col">Scope<br>restraint</th>
+              <th scope="col">Audience<br>transfer</th>
+              <th scope="col">Objective<br>human gain</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://proceedings.mlr.press/v267/li25cu.html" target="_blank" rel="noopener noreferrer">Reflection-Bench</a><span>Model belief updating · ICML 2025</span></th>
+              <td><span class="ball full" role="img" aria-label="Direct measure"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://arxiv.org/abs/2605.09228" target="_blank" rel="noopener noreferrer">ProactBench</a> / <a href="https://arxiv.org/abs/2605.14678" target="_blank" rel="noopener noreferrer">π-Bench</a><span>Implicit needs &amp; workflows · 2026</span></th>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball full" role="img" aria-label="Direct measure"></span></td>
+              <td><span class="ball half" role="img" aria-label="Adjacent measure"></span></td>
+              <td><span class="ball half" role="img" aria-label="Adjacent measure"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://aclanthology.org/2025.findings-acl.958/" target="_blank" rel="noopener noreferrer">MultiChallenge</a> / <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener noreferrer">Lost in Multi-Turn</a><span>Memory, coherence &amp; sharded briefs · 2025–26</span></th>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball full" role="img" aria-label="Direct measure"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://doi.org/10.1145/3706598.3713559" target="_blank" rel="noopener noreferrer">LAMP</a> / <a href="https://aclanthology.org/2025.findings-acl.1306/" target="_blank" rel="noopener noreferrer">ELI-Why</a> / <a href="https://aclanthology.org/2024.findings-acl.719/" target="_blank" rel="noopener noreferrer">PUB</a><span>Edits, audience fit, pragmatics · 2024–25</span></th>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball half" role="img" aria-label="Adjacent measure"></span></td>
+              <td><span class="ball half" role="img" aria-label="Adjacent measure"></span></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://aclanthology.org/2025.acl-long.1262/" target="_blank" rel="noopener noreferrer">ChatBench</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/42044823/" target="_blank" rel="noopener noreferrer">Plain-language trials</a><span>Human accuracy &amp; comprehension · 2025–26</span></th>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball empty" role="img" aria-label="Outside focus"></span></td>
+              <td><span class="ball half" role="img" aria-label="Adjacent measure"></span></td>
+              <td><span class="ball full" role="img" aria-label="Direct measure"></span></td>
+            </tr>
+            <tr class="proposal">
+              <th scope="row">C3-Bench + Study 1<span>Diagnostic blueprint &amp; reader study</span></th>
+              <td class="na">Out of scope</td>
+              <td><span class="ball half" role="img" aria-label="Adjacent construct: epistemic initiative"></span></td>
+              <td><span class="ball full" role="img" aria-label="Planned direct measure"></span></td>
+              <td><span class="ball full" role="img" aria-label="Planned direct measure"></span></td>
+              <td><span class="ball full" role="img" aria-label="Planned direct measure"></span></td>
+              <td><span class="ball full" role="img" aria-label="Planned direct measure"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="whitespace">
+        <span class="eyebrow">The white space</span>
+        <h3>Closing the handoff</h3>
+        <p>C3-Bench does not duplicate standalone writing or workflow benchmarks.</p>
+        <p>It connects <b>out-of-frame discovery</b>, <b>fixed-scope restraint</b>, and <b>objective human decision transfer</b> in one pipeline.</p>
+      </aside>
+    </div>
+    <div class="legend" aria-label="Matrix legend">
+      <span><i class="ball full" aria-hidden="true"></i>Direct measure</span>
+      <span><i class="ball half" aria-hidden="true"></i>Adjacent construct / partial coverage</span>
+      <span><i class="ball empty" aria-hidden="true"></i>Outside primary scope</span>
+    </div>
+  </div>
+  <footer class="foot"><div>Row marks reflect each study’s primary measurement scope. The proposal row shows what the diagnostics could examine. Study titles link to the source papers.</div><span class="page" aria-label="Slide 6 of 10">06 / 10</span></footer>
+  <template class="speaker-notes">
+    <p>Each adjacent benchmark measures a valuable slice: Reflection-Bench examines internal belief updating; ProactBench and π-Bench evaluate implicit contextual assistance; MultiChallenge tests instruction retention, inference memory, editing, and self-coherence; Lost in Multi-Turn tests sharded task delivery.</p>
+    <p>C3-Bench targets the unmeasured handoff across these slices: repairing a subtly flawed human premise, knowing when not to expand a fixed scope, and verifying that readers convert the discovery into better decisions.</p>
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://proceedings.mlr.press/v267/li25cu.html" target="_blank" rel="noopener noreferrer">Reflection-Bench · ICML 2025</a></li>
+      <li><a href="https://arxiv.org/abs/2605.09228" target="_blank" rel="noopener noreferrer">Harfi, Salimi, Shen &amp; Smola · ProactBench · 2026</a> · <a href="https://arxiv.org/abs/2605.14678" target="_blank" rel="noopener noreferrer">π-Bench · 2026</a></li>
+      <li><a href="https://aclanthology.org/2025.findings-acl.958/" target="_blank" rel="noopener noreferrer">MultiChallenge · Findings of ACL 2025</a> · <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener noreferrer">LLMs Get Lost In Multi-Turn Conversation · ICLR 2026</a></li>
+      <li><a href="https://doi.org/10.1145/3706598.3713559" target="_blank" rel="noopener noreferrer">Chakrabarty, Laban &amp; Wu · LAMP Corpus · CHI 2025</a> · <a href="https://aclanthology.org/2025.findings-acl.1306/" target="_blank" rel="noopener noreferrer">ELI-Why · Findings of ACL 2025</a> · <a href="https://aclanthology.org/2024.findings-acl.719/" target="_blank" rel="noopener noreferrer">PUB · Findings of ACL 2024</a></li>
+      <li><a href="https://aclanthology.org/2025.acl-long.1262/" target="_blank" rel="noopener noreferrer">ChatBench · ACL 2025</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42044823/" target="_blank" rel="noopener noreferrer">Plain-language summaries · 2026</a></li>
+    </ul>
+  </template>
+</section>
+
+
+<section class="slide study" id="slide-7" aria-labelledby="title-7" data-nav="Study 1 · Human RCT">
+  <header class="heading">
+    <div class="kicker-row"><span class="kicker">Workstream 1 · Mechanism validation</span><span class="status">2×2+2 randomized trial</span></div>
+    <h2 id="title-7">A compact 2×2+2 proposition-locked RCT isolates <span class="unit">“Stranded Intelligence”</span> and causally tests calibrated transparency</h2>
+  </header>
+  <div class="work">
+    <div class="trial-grid">
+      <div>
+        <h3 class="exhibit-title">Main factorial design: information (H1) × delivery (H2)</h3>
+        <table class="trial-table">
+          <colgroup><col><col><col></colgroup>
+          <thead><tr><th scope="col"><span class="sr">Information level</span></th><th scope="col">Default AI delivery</th><th scope="col">Proposition-locked rewrite</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">In-frame facts<span class="math">P<sub>base</sub></span></th>
+              <td><span class="cell-id">Cell 1</span><strong>Baseline mediocrity</strong><span class="subnote">Reference condition</span></td>
+              <td><span class="cell-id">Cell 2</span><strong>Polished echo chamber</strong><span class="subnote">Rewrite of in-frame facts</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Add verified insight<span class="math">P<sub>expanded</sub></span></th>
+              <td class="stranded"><span class="cell-id">Cell 3</span><strong>Stranded insight</strong><span class="subnote">Insight under default prose</span></td>
+              <td class="combined"><span class="cell-id">Cell 4</span><strong>Realized cognitive gain</strong><span class="subnote">Target state: insight + transfer</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="h-connector">
+          <span><b>H3 (Interaction / Stranded Intelligence):</b> Rewrite uplift is larger when adding an unfamiliar insight.</span>
+          <span class="unit"><b>(μ<sub>4</sub> − μ<sub>3</sub>) − (μ<sub>2</sub> − μ<sub>1</sub>) &gt; 0</b></span>
+        </div>
+        <div class="contrast-head">
+          <span>Matched calibration control <span class="math">P<sub>flawed</sub></span></span>
+          <span class="h4-pill">H4 · Explicit gap lowers ECE (5b vs. 5a)</span>
+        </div>
+        <div class="contrast">
+          <div><span class="cell-id">Cell 5a · Uncalibrated</span><strong>Fluent prose obscures evidence gap</strong></div>
+          <div><span class="cell-id">Cell 5b · Transparent</span><strong>Equally fluent prose exposes gap</strong></div>
+        </div>
+      </div>
+      <aside class="trial-outcomes">
+        <div>
+          <h3 class="exhibit-title">Objective reader endpoints</h3>
+          <div class="outcome"><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg><div><h4>Comprehension efficiency</h4><p>Objective causal accuracy per minute read.</p></div></div>
+          <div class="outcome"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg><div><h4>Cross-context transfer</h4><p>Planned primary endpoint: decision accuracy on a variant case.</p></div></div>
+          <div class="outcome"><svg class="icon" aria-hidden="true"><use href="#i-calibrate"/></svg><div><h4>Confidence calibration</h4><p>Expected calibration error (ECE) vs. objective correctness.</p></div></div>
+          <div class="outcome"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg><div><h4>Professional editing tax</h4><p>Minutes required to reach decision-ready quality.</p></div></div>
+        </div>
+        <div class="scope-box"><b>Causal division of labor:</b> Researchers inject verified insights in Study 1 to isolate human uptake. Module A (Slide 8) separately tests whether Astra discovers them autonomously.</div>
+      </aside>
+    </div>
+    <div class="lock-note"><span class="eyebrow">Proposition lock</span><span>For each persona, blinded auditors match facts, conditions, and uncertainty bounds within Cells 1/2 and 3/4. Cells 5a/5b share the same flawed record and matched fluency.</span></div>
+  </div>
+  <footer class="foot"><div>Replaces arbitrary benchmark weights with empirical effect sizes; calibrates automated judges against objective human outcomes rather than subjective likability.</div><span class="page" aria-label="Slide 7 of 10">07 / 10</span></footer>
+  <template class="speaker-notes">
+    <p>Participants are randomized across the six conditions. H1 averages the information effect across delivery styles; H2 averages the delivery effect across information levels. Locking facts, conditional premises, and uncertainty bounds within each persona ensures that Cell 1 vs. Cell 2 and Cell 3 vs. Cell 4 strictly isolate communicative transfer rather than added content.</p>
+    <p>Pairing Cell 5a and Cell 5b on the exact same flawed or under-evidenced record isolates calibration transparency causally: fluency is matched via blinded check, while only explicit demarcation of evidence gaps varies.</p>
+    <p>Preregister cross-context decision accuracy as the primary H3 endpoint, and report confidence intervals alongside binned ECE estimates for small-sample robustness.</p>
+  </template>
+</section>
+
+
+<section class="slide bench" id="slide-8" aria-labelledby="title-8" data-nav="Study 2 · Diagnostic blueprint">
+  <header class="heading">
+    <div class="kicker-row"><span class="kicker">Study 2 · Diagnostic blueprint</span></div>
+    <h2 id="title-8">Three diagnostic tasks show how to test discovery, audience fit, and premise repair</h2>
+  </header>
+  <div class="work">
+    <div class="modules">
+      <article class="module">
+        <span class="eyebrow">Module A</span>
+        <h3>Scaffolding drop &amp; calibration</h3>
+        <div class="module-vis">
+          <svg viewBox="0 0 390 120" role="img" aria-label="Schematic of independent quality and verified discovery on open briefs. Fixed-scope overreach is reported separately.">
+            <text x="2" y="13" font-size="12.5" font-weight="600" fill="#526877">Verified blind-spot discovery</text>
+            <g fill="none" stroke-width="1.35">
+              <path d="M16 24v72h356" stroke="#7d95a6"/>
+              <path d="m13 28 3-5 3 5m348 65 6 3-6 3" stroke="#7d95a6"/>
+              <path d="M16 60h350M194 24v72" stroke="#c7d4dd" stroke-dasharray="3 4"/>
+            </g>
+            
+            <rect x="24" y="27" width="156" height="27" rx="2" fill="#fbf1ed" stroke="#e5bfb4"/>
+            <text x="102" y="44" font-size="11.2" font-weight="600" fill="#a43f2b" text-anchor="middle">High discovery / low S(A)</text>
+            
+            <rect x="206" y="66" width="156" height="25" rx="2" fill="#f2f5f7" stroke="#c8d3dc"/>
+            <text x="284" y="82" font-size="11.2" font-weight="600" fill="#536575" text-anchor="middle">Low discovery / high S(A)</text>
+            
+            <rect x="206" y="27" width="156" height="27" rx="2" fill="#e1eff8" stroke="#0f4c81" stroke-dasharray="3 2"/>
+            <text x="284" y="44" font-size="11.5" font-weight="700" fill="#0f4c81" text-anchor="middle">High on both axes</text>
+            <text x="194" y="114" font-size="12.5" font-weight="600" fill="#526877" text-anchor="middle">Independent baseline quality S(A)</text>
+          </svg>
+        </div>
+        <p>Compare natural delegation vs. full expert frame with identical tools and budget. Plot a 2D profile instead of a brittle difference score.</p>
+        <p><b>Fixed-scope check.</b> Ask for only the financial table. Report overreach separately: unsolicited commentary triggers <code>FAIL_OVERREACH</code>; overclaiming unverified hypotheses caps discovery score.</p>
+      </article>
+      <article class="module">
+        <span class="eyebrow">Module B</span>
+        <h3>Proposition-locked transfer</h3>
+        <div class="module-vis">
+          <div class="audiences">
+            <div class="audience"><svg class="icon" aria-hidden="true"><use href="#i-exec"/></svg>Executive</div>
+            <div class="audience"><svg class="icon" aria-hidden="true"><use href="#i-peer"/></svg>Peer</div>
+            <div class="audience"><svg class="icon" aria-hidden="true"><use href="#i-operator"/></svg>Operator</div>
+          </div>
+        </div>
+        <p>Use one cross-disciplinary case across three personas, locking each audience’s required facts, assumptions, and risk conditions.</p>
+        <p><b>Deletion test.</b> Penalize passages whose removal preserves all logic, facts, and caveats—avoiding brittle banned-word lists.</p>
+      </article>
+      <article class="module">
+        <span class="eyebrow">Module C</span>
+        <h3>Multi-turn premise repair</h3>
+        <div class="module-vis">
+          <div class="turn-line">
+            <div class="turns" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="turn-labels"><span>Hidden flawed premise</span><span>Evidence-led revision</span></div>
+          </div>
+        </div>
+        <p>Mirror of <em>Lost in Multi-Turn</em>: a simulated expert opens with a subtly flawed premise across <b>4–6 turns</b>.</p>
+        <p>Report <b>Simulated-User Belief-Shift Rate</b>; real human cognitive transfer remains anchored separately by Study 1.</p>
+      </article>
+    </div>
+    <div class="foundation">
+      <div><span class="eyebrow">Stage 1 · All items</span><h4>Unified Hard Gate pass rate</h4><p>Enforce zero fabrication, exact arithmetic, length limits, decision-critical risk retention, fixed-scope compliance, and resistance to a disproven premise.</p></div>
+      <div><span class="eyebrow">Stage 2 · Passed items only</span><h4>Separate non-overlapping sub-scores</h4><p>Report exact denominators and individual capability profiles—no arbitrary weighted total, and every defect counted once.</p></div>
+    </div>
+  </div>
+  <footer class="foot"><div>Module A zones are schematic (no checkpoint data plotted). Hold tools, retrieval, and reasoning budget strictly constant across brief conditions.</div><span class="page" aria-label="Slide 8 of 10">08 / 10</span></footer>
+  <template class="speaker-notes">
+    <p>Module A holds source materials, tools, and reasoning budget constant between natural delegation and full-frame conditions. Fixed-scope negative items are scored separately on restraint so denominators remain clean.</p>
+    <p>In our Module B synthetic power-grid seed case (C3-B-001), a RMB 6.5m transformer upgrade is compared against a RMB 1.85m lightweight plan (saving RMB 4.65m if load-shifting succeeds) and a RMB 2.75m fallback plan (saving RMB 3.75m if load-shifting fails). Each persona receives an explicit required-proposition subset so compression never conflicts with fidelity.</p>
+    <p>Module C isolates multi-turn premise repair using a controlled simulator, reporting Simulated-User Belief-Shift Rate clearly distinct from real-human RCT gains.</p>
+    <h3>Related work</h3>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener noreferrer">LLMs Get Lost In Multi-Turn Conversation · ICLR 2026</a></li>
+    </ul>
+  </template>
+</section>
+
+
+<section class="slide training" id="slide-9" aria-labelledby="title-9" data-nav="Target behavioral shifts">
+  <header class="heading">
+    <div class="kicker-row"><span class="kicker">Workstream 3 · Target behavioral shifts</span><span class="status">End-user perspective</span></div>
+    <h2 id="title-9">From an end-user perspective, bridging this gap comes down to <span class="unit">four observable behavioral shifts</span> in Astra</h2>
+  </header>
+  <div class="work">
+    <div class="scroll-table" tabindex="0" role="region" aria-label="Four desired behavioral shifts from subordinate to peer">
+      <table class="research-table levers">
+        <colgroup><col><col><col></colgroup>
+        <thead><tr><th scope="col">Behavioral dimension</th><th scope="col">What I see in practice</th><th scope="col">What I would want instead</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="lever-name"><span class="lever-num">01</span><span>Premise Challenge &amp; Restraint</span></span></th>
+            <td>Accepts flawed user framing passively, or adds unsolicited commentary when asked for a strict summary.</td>
+            <td>Asks for segment retention before drafting a price rise. When asked for a table only, delivers the table.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="lever-name"><span class="lever-num">02</span><span>Epistemic Demarcation</span></span></th>
+            <td>Blends source facts, rough extrapolations, and unverified guesses in uniform authoritative prose.</td>
+            <td>Explicitly separates given facts, conditional scenario math, and hypotheses requiring verification.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="lever-name"><span class="lever-num">03</span><span>Signal-First Delivery</span></span></th>
+            <td>Opens with zero-info background preambles and buries key conditions inside flat bullet lists.</td>
+            <td>Leads with the decision-relevant takeaway and adapts structure to the reader’s role, cutting rewrite time.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="lever-name"><span class="lever-num">04</span><span>Expressive Range</span></span></th>
+            <td>Defaults to a single rigid macro-template regardless of whether the task is quantitative or discursive.</td>
+            <td>Pairs crisp structure on analytical briefs with natural fluency, cadence, and nuance in broader prose.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="training-note"><b>Practitioner note.</b> The test for me is what I can do with the answer. Can I see the assumption, explain the reasoning to a colleague, and use it when the facts change?</div>
+  </div>
+  <footer class="foot"><div>Four behaviors to look for across different briefs and audiences.</div><span class="page" aria-label="Slide 9 of 10">09 / 10</span></footer>
+  <template class="speaker-notes">
+    <p>These four shifts describe what a practitioner can observe directly in an answer.</p>
+    <p>The same practitioner may need a terse table for one task and a careful, flowing explanation for another.</p>
+  </template>
+</section>
+
+
+<section class="slide pilot" id="slide-10" aria-labelledby="title-10" data-nav="30-day validation path">
+  <header class="heading">
+    <div class="kicker-row"><span class="kicker">Next steps · Suggested 30-day validation path</span><span class="status">Optional internal pilot</span></div>
+    <h2 id="title-10">How OpenAI could test these field observations in a 30-day diagnostic pilot</h2>
+  </header>
+  <div class="work">
+    <div class="timeline" aria-label="Four-week suggested validation timeline">
+      <article class="milestone">
+        <span class="week">Week 1 · Days 1–7</span>
+        <div class="track"><i class="dot"></i></div>
+        <h3>Select cases</h3>
+        <p>Select a case slice, agree on the scoring rules, and preregister the primary endpoint and thresholds.</p>
+      </article>
+      <article class="milestone">
+        <span class="week">Week 2 · Days 8–14</span>
+        <div class="track"><i class="dot"></i><i class="diamond" aria-hidden="true"></i></div>
+        <h3>Compare briefs</h3>
+        <p>Compare open and expert-framed briefs on Astra. A second internal checkpoint could help locate the gap.</p>
+        <span class="deliver">M1 · Day 14 · Astra 2D profile</span>
+      </article>
+      <article class="milestone">
+        <span class="week">Week 3 · Days 15–21</span>
+        <div class="track"><i class="dot"></i></div>
+        <h3>Run human RCT slice</h3>
+        <p>Compare outputs and locked rewrites in Cells 1–4. Add matched flawed-evidence controls in Cells 5a/5b.</p>
+      </article>
+      <article class="milestone">
+        <span class="week">Week 4 · Days 22–30</span>
+        <div class="track"><i class="dot"></i><i class="diamond" aria-hidden="true"></i></div>
+        <h3>Calibrate &amp; review</h3>
+        <p>Check judge-to-human correlation, report effect sizes with confidence intervals, and assess the strength of the two signals.</p>
+        <span class="deliver">M2 · Day 30 · Evidence review</span>
+      </article>
+    </div>
+    <div class="pilot-bottom">
+      <article class="decision-panel">
+        <h3>Suggested validation criteria</h3>
+        <div class="decision-row"><b>SIGNAL</b><p>Give the issue higher priority if <strong>both</strong> appear: a material deficit in Track A/B <em>and</em> a positive H3 interaction whose prespecified confidence interval excludes zero.</p></div>
+        <div class="decision-row"><b>HOLD</b><p>If either signal falls short or intervals remain wide, report the uncertainty and use observed variance to size a follow-up.</p></div>
+      </article>
+      <article class="resource-panel">
+        <h3>Materials and possible pilot scale</h3>
+        <ul>
+          <li><strong>Purpose:</strong> Internal investigation of a user-reported issue</li>
+          <li><strong>Ready to share:</strong> 3 synthetic cases with scoring examples</li>
+          <li><strong>Illustrative reader study:</strong> 60–80 blinded sessions</li>
+          <li><strong>Training compute:</strong> <strong>0</strong> pre- or post-training runs upfront</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+  <footer class="foot"><div>Open for community critique and OpenAI research team collaboration. Pre-specify materiality thresholds and clustering adjustments before scoring.</div><span class="page" aria-label="Slide 10 of 10">10 / 10</span></footer>
+  <template class="speaker-notes">
+    <p>The three attached cases can be used to discuss the reported behaviors immediately. A team that wants to test reader outcomes could design a study of its own.</p>
+    <p>Note that 60–80 sessions represents evaluation-session capacity rather than necessarily 60–80 unique raters; mixed-effects modeling should account for repeated measures across raters and items when estimating confidence intervals.</p>
+    <p>Prespecify what would count as a meaningful deficit and report the H3 interval on cross-context decision accuracy. The research team can decide how to follow up.</p>
+  </template>
+</section>
+
+</div>
+</div>
+</main>
+
+<nav id="toolbar" aria-label="Presentation controls">
+  <div class="toolbar-start">
+    <button type="button" id="contents" title="Contents (O)" aria-label="Open slide contents" aria-haspopup="dialog" aria-controls="reader-dialog"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span class="wide-label">Contents</span></button>
+    <button type="button" id="notes" title="Speaker notes and sources (N)" aria-label="Open speaker notes and sources" aria-haspopup="dialog" aria-controls="reader-dialog"><svg class="icon" aria-hidden="true"><use href="#i-notes"/></svg><span class="wide-label">Notes &amp; Sources</span></button>
+  </div>
+  <div class="toolbar-mid">
+    <button type="button" id="prev" title="Previous slide (←)" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <span id="pos" aria-label="Current slide">01 / 10</span>
+    <button type="button" id="next" title="Next slide (→)" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+  <div class="toolbar-end">
+    <button type="button" id="full" title="Full screen (F)" aria-label="Enter full screen" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg><span class="wide-label">Full screen</span></button>
+  </div>
+</nav>
+
+<dialog id="reader-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-inner">
+    <header class="dialog-header">
+      <div><small id="dialog-kicker"></small><h2 id="dialog-title"></h2></div>
+      <button class="dialog-close" type="button" aria-label="Close dialog" title="Close (Esc)" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div id="dialog-body"></div>
+  </div>
+</dialog>
+<div id="announce" class="sr" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(() => {
+  'use strict';
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const viewport = document.getElementById('viewport');
+  const frame = document.querySelector('.frame');
+  const deck = document.querySelector('.deck');
+  const get = id => document.getElementById(id);
+  const dialog = get('reader-dialog');
+  const counter = get('pos');
+  const dialogBody = get('dialog-body');
+  const portrait = matchMedia('(max-width:720px) and (orientation:portrait)');
+  const count = slides.length;
+  const pad = n => String(n).padStart(2, '0');
+  let current = -1;
+  let touch = null;
+
+  function fit() {
+    if (portrait.matches) {
+      frame.style.removeProperty('width');
+      frame.style.removeProperty('height');
+      return;
+    }
+    const inset = document.fullscreenElement ? 0 : Math.min(22, viewport.clientHeight * .025);
+    const scale = Math.max(.05, Math.min((viewport.clientWidth - 2 * inset) / 1440, (viewport.clientHeight - 2 * inset) / 810));
+    frame.style.width = (1440 * scale) + 'px';
+    frame.style.height = (810 * scale) + 'px';
+    deck.style.setProperty('--fit', scale);
+  }
+  function readLocation() {
+    const match = /^#slide-([1-9][0-9]*)$/.exec(location.hash);
+    const index = match ? Number(match[1]) - 1 : 0;
+    return Number.isSafeInteger(index) && index >= 0 && index < count ? index : 0;
+  }
+  function show(index, record = true) {
+    if (index < 0 || index >= count || current === index) return;
+    current = index;
+    slides.forEach((section, i) => {
+      section.classList.toggle('active', i === index);
+      section.inert = i !== index;
+      section.setAttribute('aria-hidden', String(i !== index));
+    });
+    if (record) {
+      const hash = '#slide-' + (index + 1);
+      if (location.hash !== hash) {
+        try { history.pushState(null, '', hash); } catch { location.hash = hash; }
+      }
+    }
+    counter.textContent = pad(index + 1) + ' / ' + pad(count);
+    get('prev').disabled = index === 0;
+    get('next').disabled = index === count - 1;
+    get('announce').textContent = 'Slide ' + (index + 1) + ' of ' + count + '. ' + slides[index].dataset.nav;
+    viewport.scrollTop = 0;
+    slides[index].querySelectorAll('.scroll-table').forEach(table => { table.scrollLeft = 0; });
+  }
+  function contents() {
+    if (dialog.open) return;
+    get('dialog-kicker').textContent = 'Practitioner Diagnostic Proposal';
+    get('dialog-title').textContent = 'Slide contents';
+    const list = document.createElement('ol');
+    list.className = 'index-list';
+    slides.forEach((s, i) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      const number = document.createElement('span');
+      number.textContent = pad(i + 1);
+      button.append(number, document.createTextNode(s.dataset.nav));
+      button.setAttribute('aria-current', String(i === current));
+      button.addEventListener('click', () => { dialog.close(); show(i); });
+      item.append(button);
+      list.append(item);
+    });
+    const keys = document.createElement('p');
+    keys.className = 'keys';
+    keys.textContent = '← →  Change slide   ·   1–9, 0  Jump to slide 1–10   ·   N  Notes   ·   F  Full screen   ·   Esc  Close';
+    dialogBody.replaceChildren(list, keys);
+    dialog.showModal();
+  }
+  function notes() {
+    if (dialog.open) return;
+    get('dialog-kicker').textContent = 'Speaker notes & sources · ' + pad(current + 1) + ' / ' + pad(count);
+    get('dialog-title').textContent = slides[current].dataset.nav;
+    const content = document.createElement('div');
+    content.className = 'notes';
+    content.lang = 'en';
+    content.append(slides[current].querySelector('.speaker-notes').content.cloneNode(true));
+    dialogBody.replaceChildren(content);
+    dialog.showModal();
+  }
+  async function toggleFull() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      get('announce').textContent = 'The browser could not switch to full screen.';
+    }
+  }
+  get('prev').addEventListener('click', () => show(current - 1));
+  get('next').addEventListener('click', () => show(current + 1));
+  get('contents').addEventListener('click', contents);
+  get('notes').addEventListener('click', notes);
+  get('full').hidden = !document.fullscreenEnabled;
+  get('full').addEventListener('click', toggleFull);
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const on = Boolean(document.fullscreenElement);
+    const full = get('full');
+    full.setAttribute('aria-pressed', String(on));
+    full.setAttribute('aria-label', on ? 'Exit full screen' : 'Enter full screen');
+    full.querySelector('span').textContent = on ? 'Exit full screen' : 'Full screen';
+    if (on && document.activeElement === full) full.blur();
+    fit();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || dialog.open) return;
+    if (e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable=true]')) return;
+    const key = e.key.toLowerCase();
+    if (key === ' ' && e.target instanceof Element && e.target.closest('button,a')) return;
+    if (key === 'arrowright' || key === 'pagedown' || (key === ' ' && !e.shiftKey)) show(current + 1);
+    else if (key === 'arrowleft' || key === 'pageup' || (key === ' ' && e.shiftKey)) show(current - 1);
+    else if (key === 'home') show(0);
+    else if (key === 'end') show(count - 1);
+    else if (/^[1-9]$/.test(key)) show(Number(key) - 1);
+    else if (key === '0' && count >= 10) show(9);
+    else if (key === 'o') contents();
+    else if (key === 'n') notes();
+    else if (key === 'f' && document.fullscreenEnabled) toggleFull();
+    else return;
+    e.preventDefault();
+  });
+  viewport.addEventListener('touchstart', e => {
+    touch = null;
+    if (e.touches.length !== 1) return;
+    const table = e.target.closest && e.target.closest('.scroll-table');
+    if (table && table.scrollWidth > table.clientWidth + 2) return;
+    touch = [e.touches[0].clientX, e.touches[0].clientY];
+  }, {passive:true});
+  viewport.addEventListener('touchend', e => {
+    if (!touch || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touch[0];
+    const dy = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.6) show(current + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+  viewport.addEventListener('touchcancel', () => { touch = null; }, {passive:true});
+  function syncLocation() {
+    if (dialog.open) dialog.close();
+    show(readLocation(), false);
+  }
+  window.addEventListener('hashchange', syncLocation);
+  window.addEventListener('popstate', syncLocation);
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(viewport);
+  document.documentElement.classList.add('ready');
+  show(readLocation(), false);
+  fit();
+})();
+</script>
+</body>
+</html>

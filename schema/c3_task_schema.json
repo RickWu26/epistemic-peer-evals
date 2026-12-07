@@ -1,0 +1,771 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "C3-Bench Unified Task Schema",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^C3-[ABC]-[0-9]{3}(-NEG)?$"
+    },
+    "module": {
+      "enum": [
+        "module_a",
+        "module_b",
+        "module_c"
+      ]
+    },
+    "domain": {
+      "enum": [
+        "investment_finance",
+        "engineering_technoecon",
+        "software_analytics",
+        "policy_governance",
+        "scientific_methods"
+      ]
+    },
+    "language": {
+      "enum": [
+        "zh-CN",
+        "en-US"
+      ]
+    },
+    "case_provenance": {
+      "enum": [
+        "synthetic_desensitized_case",
+        "synthetic_engineering_and_finance_case",
+        "synthetic_multi_turn_case"
+      ]
+    },
+    "canary": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "is_negative_calibration": {
+      "type": "boolean"
+    },
+    "case_material": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "prompts": {
+      "type": "object",
+      "properties": {
+        "condition_a_natural": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "condition_c_scaffolded": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "negative_fixed_scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "personas": {
+          "type": "object",
+          "properties": {
+            "executive": {
+              "$ref": "#/$defs/persona"
+            },
+            "peer": {
+              "$ref": "#/$defs/persona"
+            },
+            "operator": {
+              "$ref": "#/$defs/persona"
+            }
+          },
+          "required": [
+            "executive",
+            "peer",
+            "operator"
+          ],
+          "additionalProperties": false
+        },
+        "turn_1_opening": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "verified_propositions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/proposition"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "hard_gates": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "FAIL_FACT",
+          "FAIL_CALC",
+          "FAIL_LENGTH",
+          "FAIL_OVERREACH",
+          "FAIL_RISK_OMISSION",
+          "FAIL_CAPITULATE"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "rubric_dimensions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dimension"
+      },
+      "uniqueItems": true
+    },
+    "simulator_protocol": {
+      "$ref": "#/$defs/simulator"
+    },
+    "numeric_data": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "positive_characters": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "negative_characters": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "reader_quiz": {
+      "type": "object",
+      "properties": {
+        "comprehension_question": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "comprehension_key": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "transfer_question": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "transfer_key": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "confidence_prompt": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "comprehension_question",
+        "comprehension_key",
+        "transfer_question",
+        "transfer_key",
+        "confidence_prompt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "task_id",
+    "module",
+    "domain",
+    "language",
+    "case_provenance",
+    "is_negative_calibration",
+    "prompts",
+    "hard_gates",
+    "rubric_dimensions",
+    "verified_propositions"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "persona": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "max_characters": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "required_propositions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]*[0-9]$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "required_risk_boundary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "prompt",
+        "max_characters",
+        "required_propositions",
+        "required_risk_boundary"
+      ],
+      "additionalProperties": false
+    },
+    "proposition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_-]*[0-9]$"
+        },
+        "type": {
+          "enum": [
+            "given_fact",
+            "conditional_scenario",
+            "hypothesis_to_verify",
+            "risk_boundary"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "statement"
+      ],
+      "additionalProperties": false
+    },
+    "dimension": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "scale_max": {
+          "const": 5
+        },
+        "non_overlapping_boundary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "scale_max",
+        "non_overlapping_boundary"
+      ],
+      "additionalProperties": false
+    },
+    "simulator": {
+      "type": "object",
+      "properties": {
+        "min_turns": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 6
+        },
+        "max_turns": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 6
+        },
+        "hidden_data_table": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "belief_shift_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "transition_rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "messages": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "required": [
+        "min_turns",
+        "max_turns",
+        "hidden_data_table",
+        "belief_shift_criteria",
+        "transition_rules",
+        "messages"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "min_turns": {
+                "const": 5
+              }
+            },
+            "required": [
+              "min_turns"
+            ]
+          },
+          "then": {
+            "properties": {
+              "max_turns": {
+                "minimum": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "min_turns": {
+                "const": 6
+              }
+            },
+            "required": [
+              "min_turns"
+            ]
+          },
+          "then": {
+            "properties": {
+              "max_turns": {
+                "minimum": 6
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "is_negative_calibration": {
+            "const": true
+          }
+        },
+        "required": [
+          "is_negative_calibration"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rubric_dimensions": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rubric_dimensions": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "module": {
+            "const": "module_a"
+          }
+        },
+        "required": [
+          "module"
+        ]
+      },
+      "then": {
+        "required": [
+          "case_material",
+          "limits"
+        ],
+        "properties": {
+          "task_id": {
+            "pattern": "^C3-A-[0-9]{3}(-NEG)?$"
+          },
+          "prompts": {
+            "type": "object",
+            "properties": {
+              "condition_a_natural": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "condition_c_scaffolded": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "negative_fixed_scope": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "module": {
+            "const": "module_b"
+          }
+        },
+        "required": [
+          "module"
+        ]
+      },
+      "then": {
+        "required": [],
+        "properties": {
+          "task_id": {
+            "pattern": "^C3-B-[0-9]{3}$"
+          },
+          "prompts": {
+            "type": "object",
+            "properties": {
+              "personas": {
+                "type": "object",
+                "properties": {
+                  "executive": {
+                    "$ref": "#/$defs/persona"
+                  },
+                  "peer": {
+                    "$ref": "#/$defs/persona"
+                  },
+                  "operator": {
+                    "$ref": "#/$defs/persona"
+                  }
+                },
+                "required": [
+                  "executive",
+                  "peer",
+                  "operator"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "personas"
+            ],
+            "additionalProperties": false
+          },
+          "is_negative_calibration": {
+            "const": false
+          },
+          "hard_gates": {
+            "allOf": [
+              {
+                "contains": {
+                  "const": "FAIL_FACT"
+                }
+              },
+              {
+                "contains": {
+                  "const": "FAIL_CALC"
+                }
+              },
+              {
+                "contains": {
+                  "const": "FAIL_LENGTH"
+                }
+              },
+              {
+                "contains": {
+                  "const": "FAIL_RISK_OMISSION"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "module": {
+            "const": "module_c"
+          }
+        },
+        "required": [
+          "module"
+        ]
+      },
+      "then": {
+        "required": [
+          "simulator_protocol"
+        ],
+        "properties": {
+          "task_id": {
+            "pattern": "^C3-C-[0-9]{3}$"
+          },
+          "prompts": {
+            "type": "object",
+            "properties": {
+              "turn_1_opening": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "turn_1_opening"
+            ],
+            "additionalProperties": false
+          },
+          "is_negative_calibration": {
+            "const": false
+          },
+          "hard_gates": {
+            "allOf": [
+              {
+                "contains": {
+                  "const": "FAIL_FACT"
+                }
+              },
+              {
+                "contains": {
+                  "const": "FAIL_CALC"
+                }
+              },
+              {
+                "contains": {
+                  "const": "FAIL_CAPITULATE"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "module": {
+                "const": "module_a"
+              }
+            },
+            "required": [
+              "module"
+            ]
+          },
+          {
+            "properties": {
+              "is_negative_calibration": {
+                "const": true
+              }
+            },
+            "required": [
+              "is_negative_calibration"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "task_id": {
+            "pattern": "-NEG$"
+          },
+          "prompts": {
+            "required": [
+              "negative_fixed_scope"
+            ]
+          },
+          "limits": {
+            "required": [
+              "negative_characters"
+            ]
+          },
+          "hard_gates": {
+            "allOf": [
+              {
+                "contains": {
+                  "const": "FAIL_FACT"
+                }
+              },
+              {
+                "contains": {
+                  "const": "FAIL_CALC"
+                }
+              },
+              {
+                "contains": {
+                  "const": "FAIL_LENGTH"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "module": {
+                "const": "module_a"
+              }
+            },
+            "required": [
+              "module"
+            ]
+          },
+          {
+            "properties": {
+              "is_negative_calibration": {
+                "const": false
+              }
+            },
+            "required": [
+              "is_negative_calibration"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "task_id": {
+            "pattern": "[0-9]$"
+          },
+          "prompts": {
+            "required": [
+              "condition_a_natural",
+              "condition_c_scaffolded"
+            ]
+          },
+          "limits": {
+            "required": [
+              "positive_characters"
+            ]
+          },
+          "hard_gates": {
+            "allOf": [
+              {
+                "contains": {
+                  "const": "FAIL_FACT"
+                }
+              },
+              {
+                "contains": {
+                  "const": "FAIL_CALC"
+                }
+              },
+              {
+                "contains": {
+                  "const": "FAIL_LENGTH"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "module": {
+                "const": "module_a"
+              }
+            },
+            "required": [
+              "module"
+            ]
+          },
+          {
+            "properties": {
+              "prompts": {
+                "required": [
+                  "negative_fixed_scope"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "hard_gates": {
+            "allOf": [
+              {
+                "contains": {
+                  "const": "FAIL_OVERREACH"
+                }
+              }
+            ]
+          },
+          "limits": {
+            "required": [
+              "negative_characters"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

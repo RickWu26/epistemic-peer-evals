@@ -1,0 +1,14 @@
+C3-Bench · Epistemic Peer Evals
+Copyright 2026 C3-Bench Proposal Authors
+
+The code under scripts/ and the JSON Schema at schema/c3_task_schema.json are
+licensed under the Apache License, Version 2.0. The complete terms are in
+LICENSES/Apache-2.0.txt.
+
+The papers, slides, figures, project text, task data and prompts (including the
+seed JSON files), examples, taxonomy and protocols are licensed under Creative
+Commons Attribution 4.0 International (CC BY 4.0). The complete terms are in
+LICENSES/CC-BY-4.0.txt. Credit the C3-Bench Proposal Authors and identify changes.
+
+External papers linked in the references retain their respective licenses.
+
